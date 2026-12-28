@@ -1,0 +1,1 @@
+window.MIX_PAGES = [];
