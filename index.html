@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-page="home">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Photography, Paper Cutting, Mix, Wander.">
+  <title>xskong 0o0</title>
+  <link rel="preload" href="fonts/yanone-kaffeesatz.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="site-header">
+      <h1 class="site-name"><a href="#home" aria-label="xskong 0o0, home">xskong 0o0</a></h1>
+      <p class="motto">Stay curious. Never lose your sense of wonder.</p>
+    </header>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#photography">Photography</a>
+      <a href="#paper-cutting">Paper Cutting</a>
+      <a href="#mix">Mix</a>
+      <a href="#wander">Wander</a>
+    </nav>
+    <main class="content" id="content"></main>
+    <noscript><p class="empty">Enable JavaScript to explore the collections.</p></noscript>
+  </div>
+  <dialog id="viewer" class="viewer-dialog" aria-label="Artwork viewer">
+    <div class="viewer">
+      <div class="viewer-controls">
+        <button class="text-action" id="viewer-close">Close</button>
+        <div class="viewer-arrows"><button class="arrow" id="viewer-prev" aria-label="Previous image">←</button><button class="arrow" id="viewer-next" aria-label="Next image">→</button></div>
+      </div>
+      <div class="viewer-stage"><button id="viewer-zoom" class="viewer-zoom" aria-label="Zoom image"><img id="viewer-image" alt=""></button></div>
+      <div class="viewer-caption" id="viewer-caption"></div>
+    </div>
+  </dialog>
+</body>
+</html>
