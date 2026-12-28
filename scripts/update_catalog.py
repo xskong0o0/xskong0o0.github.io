@@ -22,6 +22,8 @@ for category in CATEGORIES:
             continue
         relative=file.relative_to(ROOT).as_posix()
         info=meta.get(relative,{})
+        if info.get("hidden",False):
+            continue
         item={"id":hashlib.sha256(relative.encode()).hexdigest()[:16],"category":category,"title":info.get("title",""),"alt":info.get("alt",file.stem),"date":info.get("date",""),"order":info.get("order",9999),"image":relative if ext in IMAGE_EXT else "","note":info.get("note","")}
         if ext in NOTE_EXT:
             item["note"]=file.read_text(encoding="utf-8").strip()

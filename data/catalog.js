@@ -60,13 +60,123 @@ window.SITE_CATALOG = [
     "note": ""
   },
   {
-    "id": "08c1761f6642c7f0",
+    "id": "fb53451aa3b4a086",
     "category": "paper-cutting",
-    "title": "Paper-cutting collection",
-    "alt": "Twelve intricate white paper-cutting designs arranged on wood",
+    "title": "",
+    "alt": "White floral rosette with densely cut petals",
     "date": "",
     "order": 1,
-    "image": "assets/paper-cutting/411.jpeg",
+    "image": "assets/paper-cutting/paper-01.webp",
+    "note": ""
+  },
+  {
+    "id": "59b1723ee33382fd",
+    "category": "paper-cutting",
+    "title": "",
+    "alt": "White floral motif framed by angular star-shaped layers",
+    "date": "",
+    "order": 2,
+    "image": "assets/paper-cutting/paper-02.webp",
+    "note": ""
+  },
+  {
+    "id": "cc8e8229410a799d",
+    "category": "paper-cutting",
+    "title": "",
+    "alt": "White circular rosette surrounded by rose-shaped details",
+    "date": "",
+    "order": 3,
+    "image": "assets/paper-cutting/paper-03.webp",
+    "note": ""
+  },
+  {
+    "id": "b8692990ef10e53c",
+    "category": "paper-cutting",
+    "title": "",
+    "alt": "White rounded floral ring with intricate central ornament",
+    "date": "",
+    "order": 4,
+    "image": "assets/paper-cutting/paper-04.webp",
+    "note": ""
+  },
+  {
+    "id": "72cc3dc361253205",
+    "category": "paper-cutting",
+    "title": "",
+    "alt": "White fourfold swirling floral motif",
+    "date": "",
+    "order": 5,
+    "image": "assets/paper-cutting/paper-05.webp",
+    "note": ""
+  },
+  {
+    "id": "2b0aae216e3ccd93",
+    "category": "paper-cutting",
+    "title": "",
+    "alt": "White pointed floral rosette with curved borders",
+    "date": "",
+    "order": 6,
+    "image": "assets/paper-cutting/paper-06.webp",
+    "note": ""
+  },
+  {
+    "id": "13cc452cb22de2ea",
+    "category": "paper-cutting",
+    "title": "",
+    "alt": "White eight-point floral design with leaf-shaped details",
+    "date": "",
+    "order": 7,
+    "image": "assets/paper-cutting/paper-07.webp",
+    "note": ""
+  },
+  {
+    "id": "330c86a326b26783",
+    "category": "paper-cutting",
+    "title": "",
+    "alt": "White star-framed floral pattern with a ring of small hearts",
+    "date": "",
+    "order": 8,
+    "image": "assets/paper-cutting/paper-08.webp",
+    "note": ""
+  },
+  {
+    "id": "9033c1a144a2c7ec",
+    "category": "paper-cutting",
+    "title": "",
+    "alt": "White layered angular flower with a star centre",
+    "date": "",
+    "order": 9,
+    "image": "assets/paper-cutting/paper-09.webp",
+    "note": ""
+  },
+  {
+    "id": "4aedb9d4ba09fbc6",
+    "category": "paper-cutting",
+    "title": "",
+    "alt": "White circular flower with a scalloped outline",
+    "date": "",
+    "order": 10,
+    "image": "assets/paper-cutting/paper-10.webp",
+    "note": ""
+  },
+  {
+    "id": "8a6292aefce79aa2",
+    "category": "paper-cutting",
+    "title": "",
+    "alt": "White geometric star-shaped flower with layered details",
+    "date": "",
+    "order": 11,
+    "image": "assets/paper-cutting/paper-11.webp",
+    "note": ""
+  },
+  {
+    "id": "e521f92ad843ccf4",
+    "category": "paper-cutting",
+    "title": "",
+    "alt": "White square floral pattern with pointed petals",
+    "date": "",
+    "order": 12,
+    "image": "assets/paper-cutting/paper-12.webp",
     "note": ""
   }
 ];

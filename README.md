@@ -59,5 +59,6 @@ data/catalog.js
 scripts/update_catalog.py
 ```
 
-初始作品是用户提供的 6 张照片和 1 张含 12 个剪纸作品的合集图片。
-图片未在 HTML 或 JavaScript 中编码；标题为暂定描述性标题，可自由修改。
+初始作品是用户提供的 6 张照片和从原始合集精确裁切出的 12 张独立剪纸作品（无损 WebP）。
+若 GitHub 仓库仍留有旧版 `assets/paper-cutting/411.jpeg`，可删除它；metadata 中已将该旧路径隐藏，避免重新扫描时重复显示。
+图片未在 HTML 或 JavaScript 中编码；摄影标题为暂定描述性标题，可自由修改；剪纸不设可见标题，只保留无障碍描述。

@@ -1,9 +1,83 @@
 {
-  "assets/photography/IMG_7965.jpeg": {"title":"Winter branches","alt":"Two ivy-covered trees reaching into a clear blue sky","order":1},
-  "assets/photography/IMG_6815.jpeg": {"title":"Gold and blue","alt":"Golden autumn leaves beneath a bright blue sky","order":2},
-  "assets/photography/IMG_3191.jpeg": {"title":"Green tides","alt":"White swans and seabirds among bright green seaweed-covered rocks","order":3},
-  "assets/photography/c63e18f0a24c26f5813c70dd42b4bcd9.jpeg": {"title":"Soft light","alt":"Two pale pink flowers lit against a white background","order":4},
-  "assets/photography/IMG_5379.jpeg": {"title":"Across the water","alt":"A distant city skyline seen across a wide expanse of blue water","order":5},
-  "assets/photography/IMG_1907.jpeg": {"title":"Harbour at night","alt":"A boat and swans on dark water, with golden harbour lights","order":6},
-  "assets/paper-cutting/411.jpeg": {"title":"Paper-cutting collection","alt":"Twelve intricate white paper-cutting designs arranged on wood","order":1}
+  "assets/photography/IMG_7965.jpeg": {
+    "title": "Winter branches",
+    "alt": "Two ivy-covered trees reaching into a clear blue sky",
+    "order": 1
+  },
+  "assets/photography/IMG_6815.jpeg": {
+    "title": "Gold and blue",
+    "alt": "Golden autumn leaves beneath a bright blue sky",
+    "order": 2
+  },
+  "assets/photography/IMG_3191.jpeg": {
+    "title": "Green tides",
+    "alt": "White swans and seabirds among bright green seaweed-covered rocks",
+    "order": 3
+  },
+  "assets/photography/c63e18f0a24c26f5813c70dd42b4bcd9.jpeg": {
+    "title": "Soft light",
+    "alt": "Two pale pink flowers lit against a white background",
+    "order": 4
+  },
+  "assets/photography/IMG_5379.jpeg": {
+    "title": "Across the water",
+    "alt": "A distant city skyline seen across a wide expanse of blue water",
+    "order": 5
+  },
+  "assets/photography/IMG_1907.jpeg": {
+    "title": "Harbour at night",
+    "alt": "A boat and swans on dark water, with golden harbour lights",
+    "order": 6
+  },
+  "assets/paper-cutting/411.jpeg": {
+    "hidden": true
+  },
+  "assets/paper-cutting/paper-01.webp": {
+    "alt": "White floral rosette with densely cut petals",
+    "order": 1
+  },
+  "assets/paper-cutting/paper-02.webp": {
+    "alt": "White floral motif framed by angular star-shaped layers",
+    "order": 2
+  },
+  "assets/paper-cutting/paper-03.webp": {
+    "alt": "White circular rosette surrounded by rose-shaped details",
+    "order": 3
+  },
+  "assets/paper-cutting/paper-04.webp": {
+    "alt": "White rounded floral ring with intricate central ornament",
+    "order": 4
+  },
+  "assets/paper-cutting/paper-05.webp": {
+    "alt": "White fourfold swirling floral motif",
+    "order": 5
+  },
+  "assets/paper-cutting/paper-06.webp": {
+    "alt": "White pointed floral rosette with curved borders",
+    "order": 6
+  },
+  "assets/paper-cutting/paper-07.webp": {
+    "alt": "White eight-point floral design with leaf-shaped details",
+    "order": 7
+  },
+  "assets/paper-cutting/paper-08.webp": {
+    "alt": "White star-framed floral pattern with a ring of small hearts",
+    "order": 8
+  },
+  "assets/paper-cutting/paper-09.webp": {
+    "alt": "White layered angular flower with a star centre",
+    "order": 9
+  },
+  "assets/paper-cutting/paper-10.webp": {
+    "alt": "White circular flower with a scalloped outline",
+    "order": 10
+  },
+  "assets/paper-cutting/paper-11.webp": {
+    "alt": "White geometric star-shaped flower with layered details",
+    "order": 11
+  },
+  "assets/paper-cutting/paper-12.webp": {
+    "alt": "White square floral pattern with pointed petals",
+    "order": 12
+  }
 }

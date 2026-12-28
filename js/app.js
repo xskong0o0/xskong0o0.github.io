@@ -66,7 +66,7 @@ function renderGallery(page){
   const grid=create('div',page==='photography'?'gallery':'paper-gallery'+(items.length===1?' single':''));
   items.forEach((item,index)=>{
     const work=button('',()=>openViewer(items,index),'work reveal');
-    work.style.animationDelay=Math.min(index,7)*35+'ms';work.setAttribute('aria-label','View '+titleOf(item));
+    work.style.animationDelay=Math.min(index,7)*35+'ms';work.setAttribute('aria-label','View '+(item.title||item.alt||titleOf(item)));
     if(page==='paper-cutting'){
       const frame=create('div','art-space');frame.append(img(item));work.append(frame);
     }else work.append(img(item));
