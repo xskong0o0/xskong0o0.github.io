@@ -1,0 +1,6 @@
+---
+layout: null
+---
+[null{% for file in site.static_files %}{% if file.path contains '/assets/videos/' %},
+{{ file.path | remove_first: '/' | jsonify }}{% endif %}{% endfor %}
+]

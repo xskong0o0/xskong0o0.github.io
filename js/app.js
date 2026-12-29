@@ -49,12 +49,14 @@ function img(item,css=''){
 function status(text){const node=create('p','empty',text);node.setAttribute('role','status');return node;}
 function route(){
   const requested=location.hash.slice(1).toLowerCase();
-  const page=Object.hasOwn(COLLECTIONS,requested)||requested==='wander'?requested:'home';
+  const page=Object.hasOwn(COLLECTIONS,requested)||requested==='wander'||requested==='videos'?requested:'home';
   document.documentElement.dataset.page=page;
   nav.forEach(a=>a.hash==='#'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  window.VideoIndex.unmount();
   content.replaceChildren();
   if(page==='home')return;
   if(page==='mix'){renderMix();return;}
+  if(page==='videos'){window.VideoIndex.mount(content);return;}
   if(loadState==='loading'){content.append(status('Loading…'));return;}
   if(loadState==='error'){content.append(status('Could not load the collection.'));return;}
   if(page==='photography'||page==='paper-cutting')renderGallery(page);
@@ -194,4 +196,4 @@ viewer.addEventListener('close',()=>{if(returnFocus&&returnFocus.isConnected)ret
 document.addEventListener('keydown',e=>{if(viewer.open&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1);}});
 window.addEventListener('hashchange',()=>{if(viewer.open)closeViewer();route();});
 route();
-loadCatalog().then(items=>{catalog=items;loadState='ready';if(location.hash!=='#mix')route();}).catch(error=>{console.error(error);loadState='error';if(location.hash!=='#mix')route();});
+loadCatalog().then(items=>{catalog=items;loadState='ready';if(!['#mix','#videos'].includes(location.hash))route();}).catch(error=>{console.error(error);loadState='error';if(!['#mix','#videos'].includes(location.hash))route();});
