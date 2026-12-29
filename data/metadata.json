@@ -2,32 +2,38 @@
   "assets/photography/IMG_7965.jpeg": {
     "title": "Winter branches",
     "alt": "Two ivy-covered trees reaching into a clear blue sky",
-    "order": 1
+    "order": 308,
+    "hidden": false
   },
   "assets/photography/IMG_6815.jpeg": {
     "title": "Gold and blue",
     "alt": "Golden autumn leaves beneath a bright blue sky",
-    "order": 2
+    "order": 307,
+    "hidden": false
   },
   "assets/photography/IMG_3191.jpeg": {
     "title": "Green tides",
     "alt": "White swans and seabirds among bright green seaweed-covered rocks",
-    "order": 3
+    "order": 401,
+    "hidden": false
   },
   "assets/photography/c63e18f0a24c26f5813c70dd42b4bcd9.jpeg": {
     "title": "Soft light",
     "alt": "Two pale pink flowers lit against a white background",
-    "order": 4
+    "order": 302,
+    "hidden": false
   },
   "assets/photography/IMG_5379.jpeg": {
     "title": "Across the water",
     "alt": "A distant city skyline seen across a wide expanse of blue water",
-    "order": 5
+    "order": 403,
+    "hidden": false
   },
   "assets/photography/IMG_1907.jpeg": {
     "title": "Harbour at night",
     "alt": "A boat and swans on dark water, with golden harbour lights",
-    "order": 6
+    "order": 204,
+    "hidden": false
   },
   "assets/paper-cutting/411.jpeg": {
     "hidden": true
@@ -79,5 +85,107 @@
   "assets/paper-cutting/paper-12.webp": {
     "alt": "White square floral pattern with pointed petals",
     "order": 12
+  },
+  "assets/photography/photo-radiant-lattice.webp": {
+    "title": "Radiant lattice",
+    "alt": "Radial ceiling of interwoven white beams lit by points of light",
+    "order": 101,
+    "hidden": false
+  },
+  "assets/photography/photo-vault-of-light.webp": {
+    "title": "Vault of light",
+    "alt": "Symmetrical pale ribbed vaulted interior leading toward a tall window",
+    "order": 102,
+    "hidden": false
+  },
+  "assets/photography/photo-lines-in-motion.webp": {
+    "title": "Lines in motion",
+    "alt": "Repeating curved roof beams above travellers in a spacious terminal",
+    "order": 103,
+    "hidden": false
+  },
+  "assets/photography/photo-interwoven.webp": {
+    "title": "Interwoven",
+    "alt": "Angular white structural trusses crossing above an open interior",
+    "order": 104,
+    "hidden": false
+  },
+  "assets/photography/photo-between-steel-and-sky.webp": {
+    "title": "Between steel and sky",
+    "alt": "Reflective sculptural forms beneath a patterned glass roof",
+    "order": 105,
+    "hidden": false
+  },
+  "assets/photography/photo-infinite-shelves.webp": {
+    "title": "Infinite shelves",
+    "alt": "Concentric circles of bookshelves reflected in a dark floor",
+    "order": 106,
+    "hidden": false
+  },
+  "assets/photography/photo-wave-of-books.webp": {
+    "title": "A wave of books",
+    "alt": "Sweeping illuminated curving bookshelves reflected in a glossy floor",
+    "order": 107,
+    "hidden": false
+  },
+  "assets/photography/photo-pavilions-in-reflection.webp": {
+    "title": "Pavilions in reflection",
+    "alt": "Illuminated traditional pavilions with their reflections in a pond",
+    "order": 201,
+    "hidden": false
+  },
+  "assets/photography/photo-twin-sparks.webp": {
+    "title": "Twin sparks",
+    "alt": "Two glowing decorative light forms resembling golden sparks against darkness",
+    "order": 202,
+    "hidden": false
+  },
+  "assets/photography/photo-lantern-passage.webp": {
+    "title": "Lantern passage",
+    "alt": "A narrow walkway beneath colourful hanging lanterns",
+    "order": 203,
+    "hidden": false
+  },
+  "assets/photography/photo-ivory-rose.webp": {
+    "title": "Ivory rose",
+    "alt": "A pale rose with green leaves lit from behind",
+    "order": 301,
+    "hidden": false
+  },
+  "assets/photography/photo-two-suns.webp": {
+    "title": "Two suns",
+    "alt": "Two clusters of small yellow blossoms on a pale background",
+    "order": 303,
+    "hidden": false
+  },
+  "assets/photography/photo-floating-petals.webp": {
+    "title": "Floating petals",
+    "alt": "Delicate pink petals in a circular transparent vessel",
+    "order": 304,
+    "hidden": false
+  },
+  "assets/photography/photo-quiet-bloom.webp": {
+    "title": "Quiet bloom",
+    "alt": "Cream-coloured flowers resting on a textured printed surface",
+    "order": 305,
+    "hidden": false
+  },
+  "assets/photography/photo-green-constellation.webp": {
+    "title": "A green constellation",
+    "alt": "Tiny round green leaves gathering on the surface of dark water",
+    "order": 306,
+    "hidden": false
+  },
+  "assets/photography/photo-silver-sky.webp": {
+    "title": "Under a silver sky",
+    "alt": "White ship beside a city waterfront under layered grey clouds",
+    "order": 402,
+    "hidden": false
+  },
+  "assets/photography/photo-city-beneath-clouds.webp": {
+    "title": "City beneath clouds",
+    "alt": "A broad city skyline beneath a blue sky dotted with clouds",
+    "order": 404,
+    "hidden": false
   }
 }

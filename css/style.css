@@ -121,3 +121,23 @@ html[data-page=home] .content{margin:0}
  .mix-date{flex-basis:86px;font-size:11px;gap:6px}
  .mix-clock{font-size:9px}
 }
+
+/* BEGIN curated photography gallery */
+html[data-page=photography] .content{margin-top:42px}
+.photo-series{margin:0 0 52px}
+.photo-series-title{font:400 25px/1.2 var(--display);letter-spacing:.018em;margin:0 0 20px;color:var(--ink)}
+.photo-series-grid{columns:3 235px;column-gap:28px}
+.photo-series-grid .work{margin-bottom:20px}
+.photo-series-grid .caption{margin-top:7px}
+.photo-series--paired .photo-series-grid{columns:2 235px}
+@media(max-width:600px){
+ html[data-page=photography] .content{margin-top:32px}
+ .photo-series{margin-bottom:36px}
+ .photo-series-title{font-size:23px;margin-bottom:15px}
+ .photo-series-grid,.photo-series--paired .photo-series-grid{columns:2 130px;column-gap:12px}
+ .photo-series-grid .work{margin-bottom:16px}
+}
+@media(max-width:350px){
+ .photo-series-grid,.photo-series--paired .photo-series-grid{columns:1}
+}
+/* END curated photography gallery */

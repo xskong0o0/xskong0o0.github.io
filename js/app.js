@@ -64,9 +64,46 @@ function route(){
     renderWander();
   }
 }
+// BEGIN curated photography gallery
+function renderPhotography(items){
+  const series=[
+    {name:'Form & Space',start:100,end:200,css:''},
+    {name:'After Dark',start:200,end:300,css:' photo-series--paired'},
+    {name:'Small Wonders',start:300,end:400,css:''},
+    {name:'Water & Horizons',start:400,end:500,css:' photo-series--paired'}
+  ];
+  const others=items.filter(i=>!series.some(s=>i.order>=s.start&&i.order<s.end));
+  const groups=series.map(s=>({...s,items:items.filter(i=>i.order>=s.start&&i.order<s.end)}));
+  if(others.length)groups.push({name:'More photographs',css:'',items:others});
+  groups.forEach((g,gi)=>{
+    if(!g.items.length)return;
+    const section=create('section','photo-series'+g.css);
+    const heading=create('h2','photo-series-title',g.name);
+    heading.id='photo-series-'+gi;
+    section.setAttribute('aria-labelledby',heading.id);
+    section.append(heading);
+    const grid=create('div','gallery photo-series-grid');
+    g.items.forEach((item,index)=>{
+      const work=button('',()=>openViewer(items,items.indexOf(item)),'work reveal');
+      work.setAttribute('aria-label','View '+(item.title||item.alt||titleOf(item)));
+      work.style.animationDelay=Math.min(index,6)*35+'ms';
+      work.append(img(item));
+      if(item.title||item.date){
+        const caption=create('div','caption');
+        caption.append(create('span','',item.title));
+        if(item.date)caption.append(create('time','',item.date));
+        work.append(caption);
+      }
+      grid.append(work);
+    });
+    section.append(grid);content.append(section);
+  });
+}
+// END curated photography gallery
 function renderGallery(page){
   const items=catalog.filter(i=>i.category===page&&i.image);
   if(!items.length){content.append(status(page==='photography'?'No photographs yet.':'No paper cuttings yet.'));return;}
+  if(page==='photography'){renderPhotography(items);return;} // curated photography gallery
   const grid=create('div',page==='photography'?'gallery':'paper-gallery'+(items.length===1?' single':''));
   items.forEach((item,index)=>{
     const work=button('',()=>openViewer(items,index),'work reveal');
