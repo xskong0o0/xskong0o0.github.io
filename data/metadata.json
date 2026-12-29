@@ -35,57 +35,6 @@
     "order": 204,
     "hidden": false
   },
-  "assets/paper-cutting/411.jpeg": {
-    "hidden": true
-  },
-  "assets/paper-cutting/paper-01.webp": {
-    "alt": "White floral rosette with densely cut petals",
-    "order": 1
-  },
-  "assets/paper-cutting/paper-02.webp": {
-    "alt": "White floral motif framed by angular star-shaped layers",
-    "order": 2
-  },
-  "assets/paper-cutting/paper-03.webp": {
-    "alt": "White circular rosette surrounded by rose-shaped details",
-    "order": 3
-  },
-  "assets/paper-cutting/paper-04.webp": {
-    "alt": "White rounded floral ring with intricate central ornament",
-    "order": 4
-  },
-  "assets/paper-cutting/paper-05.webp": {
-    "alt": "White fourfold swirling floral motif",
-    "order": 5
-  },
-  "assets/paper-cutting/paper-06.webp": {
-    "alt": "White pointed floral rosette with curved borders",
-    "order": 6
-  },
-  "assets/paper-cutting/paper-07.webp": {
-    "alt": "White eight-point floral design with leaf-shaped details",
-    "order": 7
-  },
-  "assets/paper-cutting/paper-08.webp": {
-    "alt": "White star-framed floral pattern with a ring of small hearts",
-    "order": 8
-  },
-  "assets/paper-cutting/paper-09.webp": {
-    "alt": "White layered angular flower with a star centre",
-    "order": 9
-  },
-  "assets/paper-cutting/paper-10.webp": {
-    "alt": "White circular flower with a scalloped outline",
-    "order": 10
-  },
-  "assets/paper-cutting/paper-11.webp": {
-    "alt": "White geometric star-shaped flower with layered details",
-    "order": 11
-  },
-  "assets/paper-cutting/paper-12.webp": {
-    "alt": "White square floral pattern with pointed petals",
-    "order": 12
-  },
   "assets/photography/photo-radiant-lattice.webp": {
     "title": "Radiant lattice",
     "alt": "Radial ceiling of interwoven white beams lit by points of light",
@@ -187,5 +136,236 @@
     "alt": "A broad city skyline beneath a blue sky dotted with clouds",
     "order": 404,
     "hidden": false
+  },
+  "assets/paper-cutting/paper-01.webp": {
+    "alt": "White paper cutting: layered floral rosette with densely cut petals",
+    "order": 101
+  },
+  "assets/paper-cutting/paper-02.webp": {
+    "alt": "White paper cutting: round rosette encircled by rose-shaped details",
+    "order": 102
+  },
+  "assets/paper-cutting/paper-03.webp": {
+    "alt": "White paper cutting: circular flower with scalloped outer petals and a small heart ring",
+    "order": 103
+  },
+  "assets/paper-cutting/paper-04.webp": {
+    "alt": "White paper cutting: floral wreath with pointed buds and an intricate central blossom",
+    "order": 104
+  },
+  "assets/paper-cutting/paper-05.webp": {
+    "alt": "White paper cutting: rounded rosette with nested stars, heart cuts and fringed petals",
+    "order": 105
+  },
+  "assets/paper-cutting/paper-06.webp": {
+    "alt": "White paper cutting: eight-pointed flower with leaf-shaped details and a heart ring",
+    "order": 106
+  },
+  "assets/paper-cutting/paper-07.webp": {
+    "alt": "White paper cutting: floral rosette with curling leaves and small hearts",
+    "order": 107
+  },
+  "assets/paper-cutting/paper-08.webp": {
+    "alt": "White paper cutting: rounded flower with curved outlines and a ring of hearts",
+    "order": 108
+  },
+  "assets/paper-cutting/paper-09.webp": {
+    "alt": "White paper cutting: rosette with curling tips and six pointed inner petals",
+    "order": 109
+  },
+  "assets/paper-cutting/paper-10.webp": {
+    "alt": "White paper cutting: round rosette with fringed petals and a small floral center",
+    "order": 110
+  },
+  "assets/paper-cutting/paper-11.webp": {
+    "alt": "White paper cutting: pointed leafy rosette with openwork petal edges",
+    "order": 111
+  },
+  "assets/paper-cutting/paper-12.webp": {
+    "alt": "White paper cutting: radiating pointed petals with intricate openwork",
+    "order": 112
+  },
+  "assets/paper-cutting/paper-13.webp": {
+    "alt": "White paper cutting: layered rosette with alternating leaves and petal shapes",
+    "order": 113
+  },
+  "assets/paper-cutting/paper-14.webp": {
+    "alt": "White paper cutting: dense concentric floral cutwork with pointed tips",
+    "order": 114
+  },
+  "assets/paper-cutting/paper-15.webp": {
+    "alt": "White paper cutting: eight-pointed botanical rosette with nested leaf details",
+    "order": 115
+  },
+  "assets/paper-cutting/paper-16.webp": {
+    "alt": "White paper cutting: eight-lobed flower with an open star center and cut petals",
+    "order": 116
+  },
+  "assets/paper-cutting/paper-17.webp": {
+    "alt": "White paper cutting: eight rounded fringed petals with an intricate center",
+    "order": 117
+  },
+  "assets/paper-cutting/paper-18.webp": {
+    "alt": "White paper cutting: eight-lobed flower with heart-shaped inner cutouts",
+    "order": 118
+  },
+  "assets/paper-cutting/paper-19.webp": {
+    "alt": "White paper cutting: eight-petaled flower with broad solid tips and a delicate center",
+    "order": 119
+  },
+  "assets/paper-cutting/paper-20.webp": {
+    "alt": "White paper cutting: flower with broad outer leaves and a star-shaped central opening",
+    "order": 120
+  },
+  "assets/paper-cutting/paper-21.webp": {
+    "alt": "White paper cutting: rounded six-lobed flower with curled spiral cutouts",
+    "order": 121
+  },
+  "assets/paper-cutting/paper-22.webp": {
+    "alt": "White paper cutting: circular flower with several rings of repeated petals",
+    "order": 122
+  },
+  "assets/paper-cutting/paper-23.webp": {
+    "alt": "White paper cutting: layered circular flower made of narrow cutout outlines",
+    "order": 123
+  },
+  "assets/paper-cutting/paper-24.webp": {
+    "alt": "White paper cutting: six-pointed flower with simple layered line cutouts",
+    "order": 124
+  },
+  "assets/paper-cutting/paper-25.webp": {
+    "alt": "White paper cutting: six-pointed petal form with bold nested cutouts",
+    "order": 125
+  },
+  "assets/paper-cutting/paper-26.webp": {
+    "alt": "White paper cutting: eight-pointed geometric floral design with layered star borders",
+    "order": 201
+  },
+  "assets/paper-cutting/paper-27.webp": {
+    "alt": "White paper cutting: angular star-framed floral pattern with a ring of small hearts",
+    "order": 202
+  },
+  "assets/paper-cutting/paper-28.webp": {
+    "alt": "White paper cutting: layered angular flower with a star center",
+    "order": 203
+  },
+  "assets/paper-cutting/paper-29.webp": {
+    "alt": "White paper cutting: complex geometric rosette with interlocking angular petals",
+    "order": 204
+  },
+  "assets/paper-cutting/paper-30.webp": {
+    "alt": "White paper cutting: pointed flower within a multilayered geometric border",
+    "order": 205
+  },
+  "assets/paper-cutting/paper-31.webp": {
+    "alt": "White paper cutting: star-framed floral medallion with angular cutouts",
+    "order": 206
+  },
+  "assets/paper-cutting/paper-32.webp": {
+    "alt": "White paper cutting: openwork star framed by nested triangles",
+    "order": 207
+  },
+  "assets/paper-cutting/paper-33.webp": {
+    "alt": "White paper cutting: six-pointed angular star with layered petal cutouts",
+    "order": 208
+  },
+  "assets/paper-cutting/paper-34.webp": {
+    "alt": "White paper cutting: six-pointed floral star with triangular corner details",
+    "order": 209
+  },
+  "assets/paper-cutting/paper-35.webp": {
+    "alt": "White paper cutting: six-pointed star with a large central star opening",
+    "order": 210
+  },
+  "assets/paper-cutting/paper-36.webp": {
+    "alt": "White paper cutting: radial pattern of overlapping pointed leaf outlines",
+    "order": 211
+  },
+  "assets/paper-cutting/paper-37.webp": {
+    "alt": "White paper cutting: spiky radial star made from narrow openwork lines",
+    "order": 212
+  },
+  "assets/paper-cutting/paper-38.webp": {
+    "alt": "White paper cutting: concentric angular rings surrounding a small central star",
+    "order": 213
+  },
+  "assets/paper-cutting/paper-39.webp": {
+    "alt": "White paper cutting: lattice rosette formed by rows of angular openwork",
+    "order": 214
+  },
+  "assets/paper-cutting/paper-40.webp": {
+    "alt": "White paper cutting: openwork floral lattice of repeated curved diamond shapes",
+    "order": 215
+  },
+  "assets/paper-cutting/paper-41.webp": {
+    "alt": "White paper cutting: sixfold snowflake with feather-like geometric branches",
+    "order": 216
+  },
+  "assets/paper-cutting/paper-42.webp": {
+    "alt": "White paper cutting: simple sixfold snowflake with branching geometric lines",
+    "order": 217
+  },
+  "assets/paper-cutting/paper-43.webp": {
+    "alt": "White paper cutting: square fourfold floral cutout with broad pointed petals",
+    "order": 301
+  },
+  "assets/paper-cutting/paper-44.webp": {
+    "alt": "White paper cutting: four square floral panels arranged into one modular composition",
+    "order": 302
+  },
+  "assets/paper-cutting/paper-45.webp": {
+    "alt": "White paper cutting: fourfold swirling ornament with leaf motifs and curling tips",
+    "order": 303
+  },
+  "assets/paper-cutting/paper-46.webp": {
+    "alt": "White paper cutting: four-sided ornamental border framing an open central space",
+    "order": 304
+  },
+  "assets/paper-cutting/paper-47.webp": {
+    "alt": "White paper cutting: twofold ornament with paired leaves and curling edges",
+    "order": 305
+  },
+  "assets/paper-cutting/paper-48.webp": {
+    "alt": "White paper cutting: vertical repeating strip of scrolling leaf ornaments",
+    "order": 306
+  },
+  "assets/paper-cutting/paper-49.webp": {
+    "alt": "White paper cutting: fourfold square-shaped ornament with curved petal details",
+    "order": 307
+  },
+  "assets/paper-cutting/paper-50.webp": {
+    "alt": "White paper cutting: square fourfold scroll ornament with heart-shaped central cutouts",
+    "order": 308
+  },
+  "assets/paper-cutting/paper-51.webp": {
+    "alt": "White paper cutting: fourfold scrolling design surrounded by fine radiating fringes",
+    "order": 309
+  },
+  "assets/paper-cutting/paper-52.webp": {
+    "alt": "White paper cutting: fourfold floral ornament with pointed leaves and lattice center",
+    "order": 310
+  },
+  "assets/paper-cutting/paper-53.webp": {
+    "alt": "White paper cutting: fourfold floral ornament with angular leaves and a geometric center",
+    "order": 311
+  },
+  "assets/paper-cutting/paper-54.webp": {
+    "alt": "White paper cutting: circular rosette with concentric rings of heart-shaped cutouts",
+    "order": 401
+  },
+  "assets/paper-cutting/paper-55.webp": {
+    "alt": "White paper cutting: pointed star rosette with repeated heart-shaped cutouts",
+    "order": 402
+  },
+  "assets/paper-cutting/paper-56.webp": {
+    "alt": "White paper cutting: eight-pointed star with hearts and fine diagonal slit details",
+    "order": 403
+  },
+  "assets/paper-cutting/paper-57.webp": {
+    "alt": "White paper cutting: six-pointed star with large and small heart-shaped openings",
+    "order": 404
+  },
+  "assets/paper-cutting/411.jpeg": {
+    "hidden": true
   }
 }

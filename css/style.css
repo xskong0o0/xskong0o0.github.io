@@ -141,3 +141,14 @@ html[data-page=photography] .content{margin-top:42px}
  .photo-series-grid,.photo-series--paired .photo-series-grid{columns:1}
 }
 /* END curated photography gallery */
+
+/* BEGIN curated paper cutting gallery */
+html[data-page=paper-cutting] .content{margin-top:42px}
+.paper-series{max-width:1000px;margin:0 auto 52px}
+.paper-series-title{font:400 25px/1.2 var(--display);letter-spacing:.018em;margin:0 0 20px;color:var(--ink)}
+@media(max-width:600px){
+ html[data-page=paper-cutting] .content{margin-top:32px}
+ .paper-series{margin-bottom:36px}
+ .paper-series-title{font-size:23px;margin-bottom:15px}
+}
+/* END curated paper cutting gallery */

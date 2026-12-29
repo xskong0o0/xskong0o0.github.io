@@ -100,24 +100,46 @@ function renderPhotography(items){
   });
 }
 // END curated photography gallery
+// BEGIN curated paper cutting gallery
+function renderPaperCutting(items){
+  const series=[
+    {name:'Floral & Botanical',start:100,end:200},
+    {name:'Geometric & Radial',start:200,end:300},
+    {name:'Fourfold & Modular',start:300,end:400},
+    {name:'Hearts & Motifs',start:400,end:500}
+  ];
+  const groups=series.map(s=>({...s,items:items.filter(i=>i.order>=s.start&&i.order<s.end)}));
+  const others=items.filter(i=>!series.some(s=>i.order>=s.start&&i.order<s.end));
+  if(others.length)groups.push({name:'More paper cuttings',items:others});
+  groups.forEach((g,gi)=>{
+    if(!g.items.length)return;
+    const section=create('section','paper-series');
+    const heading=create('h2','paper-series-title',g.name);
+    heading.id='paper-series-'+gi;
+    section.setAttribute('aria-labelledby',heading.id);
+    section.append(heading);
+    const grid=create('div','paper-gallery');
+    g.items.forEach((item,index)=>{
+      const work=button('',()=>openViewer(items,items.indexOf(item)),'work reveal');
+      work.setAttribute('aria-label','View '+(item.title||item.alt||titleOf(item)));
+      work.style.animationDelay=Math.min(index,7)*35+'ms';
+      const frame=create('div','art-space');frame.append(img(item));work.append(frame);
+      if(item.title||item.date){
+        const cap=create('div','caption');cap.append(create('span','',item.title));
+        if(item.date)cap.append(create('time','',item.date));
+        work.append(cap);
+      }
+      grid.append(work);
+    });
+    section.append(grid);content.append(section);
+  });
+}
+// END curated paper cutting gallery
 function renderGallery(page){
   const items=catalog.filter(i=>i.category===page&&i.image);
   if(!items.length){content.append(status(page==='photography'?'No photographs yet.':'No paper cuttings yet.'));return;}
-  if(page==='photography'){renderPhotography(items);return;} // curated photography gallery
-  const grid=create('div',page==='photography'?'gallery':'paper-gallery'+(items.length===1?' single':''));
-  items.forEach((item,index)=>{
-    const work=button('',()=>openViewer(items,index),'work reveal');
-    work.style.animationDelay=Math.min(index,7)*35+'ms';work.setAttribute('aria-label','View '+(item.title||item.alt||titleOf(item)));
-    if(page==='paper-cutting'){
-      const frame=create('div','art-space');frame.append(img(item));work.append(frame);
-    }else work.append(img(item));
-    if(item.title||item.date){
-      const cap=create('div','caption');cap.append(create('span','',item.title));
-      if(item.date)cap.append(create('time','',item.date));
-      work.append(cap);
-    }
-    grid.append(work);
-  });content.append(grid);
+  if(page==='photography'){renderPhotography(items);return;}
+  renderPaperCutting(items);
 }
 function renderMix(){window.MixIndex.mount(content);}
 function allWanderItems(){
