@@ -189,3 +189,69 @@ html[data-page=videos] .content{margin-top:42px}
  .video-dialog[open]{padding:58px 14px 28px}
  .video-dialog-bar{top:16px;left:16px;right:16px}
 }
+
+/* Home — a quiet opening. The rest of the site keeps its original layout. */
+.motto{display:grid;grid-template-areas:"line";width:max-content;max-width:100%}
+.motto-reserve,.motto-text{grid-area:line}
+.motto-reserve{opacity:0;pointer-events:none}
+.motto-text{justify-self:start;white-space:nowrap}
+
+html[data-page=home] .shell{
+  position:relative;
+  min-height:100svh;
+  padding-top:0;
+  padding-bottom:0;
+}
+html[data-page=home] .site-header{
+  position:absolute;
+  top:42%;
+  left:50%;
+  width:calc(100% - 2 * var(--gutter));
+  text-align:center;
+  transform:translate(-50%,-50%) translateY(-32px);
+  transition:transform 780ms cubic-bezier(.22,.75,.22,1);
+}
+html[data-page=home] .site-name{font-size:52px}
+html[data-page=home] .motto{margin:11px auto 0;font-size:14px;color:#777}
+html[data-page=home] .nav{
+  position:absolute;
+  top:calc(42% + 42px);
+  left:50%;
+  transform:translateX(-50%);
+  width:calc(100% - 2 * var(--gutter));
+  margin:0;
+  gap:12px clamp(23px,3.8vw,48px);
+}
+html[data-page=home] .nav a{color:#555;font-size:19px}
+html[data-page=home] .nav a:hover,html[data-page=home] .nav a:focus-visible{color:var(--ink)}
+html.js[data-page=home]:is([data-home-phase=initial],[data-home-phase=typing],[data-home-phase=waiting]) .site-header{
+  transform:translate(-50%,-50%);
+}
+html.js[data-page=home][data-home-phase=initial] .motto-text{visibility:hidden}
+html.js[data-page=home]:is([data-home-phase=initial],[data-home-phase=typing],[data-home-phase=waiting]) .nav{
+  visibility:hidden;
+  pointer-events:none;
+}
+html[data-page=home] .nav a:nth-child(1){--entry-x:32px;--entry-delay:150ms}
+html[data-page=home] .nav a:nth-child(2){--entry-x:18px;--entry-delay:75ms}
+html[data-page=home] .nav a:nth-child(3){--entry-x:0px;--entry-delay:0ms}
+html[data-page=home] .nav a:nth-child(4){--entry-x:-18px;--entry-delay:75ms}
+html[data-page=home] .nav a:nth-child(5){--entry-x:-32px;--entry-delay:150ms}
+html.js[data-page=home][data-home-phase=revealed] .nav a{
+  animation:home-unfold 640ms cubic-bezier(.2,.72,.24,1) var(--entry-delay) both;
+}
+@keyframes home-unfold{
+  from{opacity:0;transform:translateX(var(--entry-x)) translateY(3px)}
+  to{opacity:1;transform:translateX(0) translateY(0)}
+}
+@media(max-width:600px){
+  html[data-page=home] .site-header{top:40%}
+  html[data-page=home] .site-name{font-size:49px}
+  html[data-page=home] .motto{font-size:13px;margin-top:9px}
+  html[data-page=home] .nav{top:calc(40% + 40px);gap:10px 24px;max-width:380px}
+  html[data-page=home] .nav a{font-size:18px}
+}
+@media(max-height:400px) and (orientation:landscape){
+  html[data-page=home] .site-header{top:43%}
+  html[data-page=home] .nav{top:calc(43% + 30px)}
+}

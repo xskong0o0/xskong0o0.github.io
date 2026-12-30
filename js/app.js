@@ -51,6 +51,7 @@ function route(){
   const requested=location.hash.slice(1).toLowerCase();
   const page=Object.hasOwn(COLLECTIONS,requested)||requested==='wander'||requested==='videos'?requested:'home';
   document.documentElement.dataset.page=page;
+  window.HomeIntro.sync(page);
   nav.forEach(a=>a.hash==='#'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   window.VideoIndex.unmount();
   content.replaceChildren();
