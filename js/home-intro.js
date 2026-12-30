@@ -59,15 +59,13 @@
         finishTyping();
         return;
       }
-      const char = phrase[index - 1];
-      // A tiny breath between the two sentences, rather than a mechanical typewriter.
-      const delay = char === '.' ? 300 : char === ' ' ? 60 : 37 + (index * 17 % 24);
-      later(next, delay);
+      // A deliberate, identical interval for every keystroke.
+      later(next, 100);
     }
     later(() => {
-      // Let the block cursor appear before the first character is entered.
+      // Let the underscore cursor appear before the first character is entered.
       root.dataset.homePhase = 'typing';
-      later(next, 150);
+      later(next, 180);
     }, 430);
   }
 
