@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const base='assets/aerial/';
+  const curated=new Map((window.AERIAL_PHOTOS||[]).map(photo=>[photo.original,photo]));
   const imageRE=/\.(jpe?g|png|webp|gif|avif)$/i;
   const videoRE=/\.(mp4|webm|m4v|mov|ogv)$/i;
   const live=location.hostname==='xskong0o0.github.io';
@@ -62,10 +63,11 @@
   function render(target,paths,showImages){
     if(view!==target||!target.root.isConnected)return;
     target.grid.replaceChildren();
+    paths=safePaths([...paths,...curated.keys()]);
     const images=new Map(paths.filter(p=>imageRE.test(p)).map(p=>[stem(p).toLowerCase(),p]));
     const films=paths.filter(p=>videoRE.test(p)).map(path=>({path,title:label(path),poster:images.get(stem(path).toLowerCase())||''}));
     const covers=new Set(films.map(f=>f.poster).filter(Boolean));
-    const photos=paths.filter(p=>imageRE.test(p)&&!covers.has(p)).map(image=>({image,title:label(image),alt:label(image),category:'aerial',date:'',note:''}));
+    const photos=paths.filter(p=>imageRE.test(p)&&!covers.has(p)).map(image=>curated.get(image)||{image,title:label(image),alt:label(image),category:'aerial',date:'',note:''});
     const items=[...photos.map((item,index)=>({item,index,kind:'photo'})),...films.map(item=>({item,kind:'film'}))].sort((a,b)=>a.item.title.localeCompare(b.item.title,undefined,{numeric:true,sensitivity:'base'}));
     target.status.textContent=items.length?'':'No aerial works yet.';
     for(const entry of items){
@@ -73,7 +75,7 @@
       const b=action(()=>kind==='photo'?showImages(photos,index):openFilm(item),'work reveal');
       b.setAttribute('aria-label',(kind==='photo'?'View ':'Play ')+item.title);
       if(kind==='photo'){
-        const image=el('img');image.src=href(item.image);image.alt=item.alt;image.loading='lazy';image.decoding='async';b.append(image);
+        const image=el('img');image.src=href(item.image);image.alt=item.alt;if(item.width&&item.height){image.width=item.width;image.height=item.height;}image.loading='lazy';image.decoding='async';b.append(image);
       }else{
         const frame=el('div','video-frame');
         if(item.poster){
@@ -97,7 +99,7 @@
     root.append(grid,status);parent.append(root);
     const target={root,grid,status,previews:[]};view=target;
     if(!flight)flight=discover().finally(()=>{flight=null;});
-    flight.then(paths=>render(target,paths,showImages)).catch(()=>{if(view===target)status.textContent='Could not load the aerial collection.';});
+    flight.then(paths=>render(target,paths,showImages)).catch(()=>{if(curated.size)render(target,[],showImages);else if(view===target)status.textContent='Could not load the aerial collection.';});
   }
   window.AerialIndex={mount,unmount};
 })();

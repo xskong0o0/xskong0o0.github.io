@@ -25,6 +25,9 @@ for category in CATEGORIES:
         if info.get("hidden",False):
             continue
         item={"id":hashlib.sha256(relative.encode()).hexdigest()[:16],"category":category,"title":info.get("title",""),"alt":info.get("alt",file.stem),"date":info.get("date",""),"order":info.get("order",9999),"image":relative if ext in IMAGE_EXT else "","note":info.get("note","")}
+        for field in ("original", "full", "width", "height"):
+            if field in info:
+                item[field] = info[field]
         if ext in NOTE_EXT:
             item["note"]=file.read_text(encoding="utf-8").strip()
             item["title"]=item["title"] or file.stem.replace("-"," ").replace("_"," ")

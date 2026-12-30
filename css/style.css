@@ -59,11 +59,15 @@ html[data-page=home] .content{margin:0}
 .viewer-dialog{padding:0;border:0;background:var(--bg);color:var(--ink);width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;overflow:auto}
 .viewer-dialog::backdrop{background:var(--bg)}
 .viewer{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:66px 56px 36px}
-.viewer-stage{max-width:100%;width:100%;display:flex;justify-content:center;align-items:center}
+.viewer-stage{max-width:100%;width:100%;max-height:73dvh;overflow:auto}
+.viewer-stage .viewer-zoom{margin-inline:auto}
+.photo-details{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 18px;margin-top:8px;color:var(--muted);font-variant-numeric:tabular-nums}
+.photo-details .text-action{font-size:16px}
+.photo-details a:hover,.photo-details button:hover{text-decoration:underline}
 .viewer-zoom{display:block;max-width:100%;cursor:zoom-in}
 .viewer-zoom img{max-width:100%;max-height:73dvh;object-fit:contain}
-.viewer-zoom.is-zoomed{cursor:zoom-out;width:100%}
-.viewer-zoom.is-zoomed img{max-height:none;width:100%;object-fit:contain}
+.viewer-zoom.is-zoomed{cursor:zoom-out;width:max-content;max-width:none}
+.viewer-zoom.is-zoomed img{max-width:none;max-height:none;width:auto;height:auto}
 .viewer-controls{position:fixed;top:24px;left:28px;right:28px;display:flex;justify-content:space-between;align-items:center;z-index:2;background:#fff}
 .viewer-caption{font:400 13px/1.7 var(--body);margin-top:20px;text-align:center;max-width:760px;white-space:pre-wrap;overflow-wrap:anywhere}
 .viewer-caption p{font-size:13px;color:var(--muted);margin:6px 0 0}
