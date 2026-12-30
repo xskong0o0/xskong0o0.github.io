@@ -64,7 +64,11 @@
       const delay = char === '.' ? 300 : char === ' ' ? 60 : 37 + (index * 17 % 24);
       later(next, delay);
     }
-    later(next, 430);
+    later(() => {
+      // Let the block cursor appear before the first character is entered.
+      root.dataset.homePhase = 'typing';
+      later(next, 150);
+    }, 430);
   }
 
   function sync(page) {

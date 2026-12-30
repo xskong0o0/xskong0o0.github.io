@@ -255,3 +255,20 @@ html.js[data-page=home][data-home-phase=revealed] .nav a{
   html[data-page=home] .site-header{top:43%}
   html[data-page=home] .nav{top:calc(43% + 30px)}
 }
+
+/* DOS-inspired block caret: it follows each typed character, then waits. */
+html[data-page=home] .motto-text{position:relative}
+html.js[data-page=home]:is([data-home-phase=typing],[data-home-phase=waiting]) .motto-text::after{
+  content:"";
+  position:absolute;
+  left:calc(100% + 2px);
+  top:50%;
+  transform:translateY(-50%);
+  width:.5em;
+  height:.9em;
+  background:#777;
+}
+html.js[data-page=home][data-home-phase=waiting] .motto-text::after{
+  animation:home-caret-blink 1.05s steps(1,end) infinite;
+}
+@keyframes home-caret-blink{0%,100%{opacity:1}50%{opacity:0}}
