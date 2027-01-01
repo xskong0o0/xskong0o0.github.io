@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2026 · My Year</title>
+<meta name="claude:search" content="An interactive chronicle of the year 2026, month by month: study, research, papers, applications and personal making. Opens on a one-page view of all entries by month around a dandelion whose every seed is one entry, which can be pulled, blown away and clicked; each month has its own draggable black-and-white figure. White, hairline, minimal; English with a Chinese toggle. Also: year in review, annual timeline, 年度大事记, 年度总结.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Yanone+Kaffeesatz:wght@300;400&display=swap">
+<style>
+:root{color-scheme:light;--ink:#111;--mid:#6b6b6b;--y:"Yanone Kaffeesatz","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;--s:Lora,"Songti SC","Noto Serif SC","Noto Serif CJK SC",SimSun,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth;background:#fff}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 var(--s);overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0;font-weight:400}
+ul{list-style:none}
+a{color:#00bdff;text-decoration:none}a:hover{color:#f25f60}
+.cn{display:none;color:var(--mid)}
+.zh .cn{display:inline}
+.zh li>.cn,.zh .blk>.cn{display:block;font-size:15px;line-height:1.4}
+canvas{display:block;width:100%;height:100%;touch-action:pan-y;outline:none}
+canvas:focus-visible{outline:1px dotted #999;outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:fixed;inset:0 0 auto 0;height:68px;padding:8px 28px 0;background:linear-gradient(#fff 80%,#fff0);z-index:5;display:flex;justify-content:space-between;pointer-events:none}
+header>*{pointer-events:auto}
+h1{font:300 50px/1 var(--y);white-space:nowrap}h1 a,h1 a:hover{color:var(--ink)}
+.zh h1 .cn{font-size:26px;margin-left:10px}
+#cn{all:unset;pointer-events:auto;cursor:pointer;font:400 18px/44px var(--y);width:64px;text-align:center;color:#111;opacity:.6;transition:opacity .5s}
+#cn:hover,#cn:focus-visible{opacity:1}.zh #cn{text-decoration:underline;text-underline-offset:4px}
+nav{position:fixed;left:0;top:84px;bottom:20px;width:112px;padding-left:28px;z-index:4;opacity:0;transition:opacity .6s;display:flex;flex-direction:column;justify-content:center;gap:5px}
+nav:hover,nav:focus-within{opacity:1}
+nav a{font:400 18px/1.35 var(--y);color:#767676}nav a.on{color:#111}nav a:hover{color:#f25f60}
+@media(max-width:900px){header{padding:8px 18px 0}h1{font-size:40px;padding-top:4px}.zh h1 .cn{font-size:20px}nav{display:none}}
+</style>
+<header><h1><a href="#year">2026 · My Year<span class="cn" lang="zh">我的年度大事记</span></a></h1><button id="cn" aria-pressed="false" aria-label="Show Chinese beside English">CN</button></header>
+<nav id="nav" aria-label="Months"></nav>
+
+<style>
+#year{--f:13px;min-height:100svh;padding:62px 28px 8px;display:flex;flex-direction:column}
+#all{flex:1;display:grid;grid-template-columns:1fr 1fr 1.55fr 1fr 1fr;grid-template-areas:"jan feb ctr jul aug" "mar apr ctr sep oct" "may jun ctr nov nov" "dec dec dec dec dec";grid-template-rows:auto auto auto auto;align-content:space-between;gap:calc(var(--f)*.55) 22px;font-size:var(--f);line-height:1.27}
+.mo h2{font-size:calc(var(--f)*1.65);line-height:1.15;margin-bottom:2px}
+#all a{color:#1b1b1b;transition:opacity .3s}#all a:hover{color:#f25f60}
+.mo a.e{display:block;padding:.5px 0 .5px .7em;text-indent:-.7em}
+.mo .fl a.e{display:inline-block;margin-right:.9em;padding-left:0;text-indent:0}
+.zh .mo .cn{font-size:.94em}
+#all.hov a.e{opacity:.22}#all.hov a.e.same{opacity:.75}#all.hov a.e.on{opacity:1;font-weight:500}
+.mo .in{color:var(--mid);font-style:italic;padding-left:.7em}
+.gs{display:grid;gap:0 24px}#o-nov .gs{grid-template-columns:1fr 1fr}#o-dec .gs{grid-template-columns:1.25fr 1fr 1fr 1.1fr 1.35fr}
+.gs h3{font-size:calc(var(--f)*1.25);margin:0 0 1px;color:var(--mid)}
+#o-dec{border-top:0}
+.ctr{grid-area:ctr;display:flex;flex-direction:column;min-height:340px}
+#map{flex:1;min-height:0;position:relative}#map canvas{position:absolute;inset:0}
+#mapcap{min-height:5.4em;line-height:1.35;text-align:center;font-style:normal;max-width:430px;margin:0 auto}
+#mapcap span.e{color:#111}
+@media(max-width:1000px){#all{display:block;columns:4;column-gap:16px}.mo{margin-bottom:.8em}.mo:not(#o-dec):not(#o-nov){break-inside:avoid}#o-nov .gs,#o-dec .gs{display:block}.gs h3{margin-top:.35em;break-after:avoid}.ctr{column-span:all;display:grid;grid-template-columns:1.9fr 1fr;align-items:center;min-height:0;margin-bottom:10px}#map{height:178px}#mapcap{text-align:left}#year{padding:60px 18px 8px}.mo{margin-bottom:.55em}.ctr{margin-bottom:4px}}
+@media(max-width:600px){#year{--f:12.5px}#all{columns:2}.ctr{display:block}#map{height:calc(100vw + 86px)}#mapcap{min-height:7em;margin-bottom:8px}}
+</style>
+<section id="year">
+<div id="all"><div class="ctr"><div id="map"></div><p class="cap" id="mapcap" aria-live="polite"></p></div></div>
+</section>
+
+<style>
+.m{min-height:100svh;padding:84px 40px 30px 120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:center}
+.m.r .tx{order:2}
+h2{font:400 24px/1.2 var(--y)}
+h3{font:400 24px/1.2 var(--y);margin:18px 0 6px}
+.kw{font-style:italic;color:var(--mid);margin:4px 0 14px}
+.line{font-weight:500;margin-top:6px}
+.tx li{padding:3px 0;transition:opacity .4s}
+.tx ul:hover li{opacity:.35}.tx ul li:hover{opacity:1!important}
+.tx.pick li{opacity:.25}.tx.pick li.hit{opacity:1}
+.names{display:flex;flex-wrap:wrap;gap:0 22px}
+.big{display:flex;gap:44px;margin:6px 0 14px}
+.big b{display:block;font:300 88px/.9 var(--y)}
+.fg{display:flex;flex-direction:column;align-self:stretch;justify-content:center}
+.fg>div{height:min(68svh,640px)}
+.fg .cap{text-align:center;max-width:560px;margin:6px auto 0}
+.site{margin:0 0 6px}
+.site b{font:400 24px/1.2 var(--y)}
+@media(max-width:900px){.m{grid-template-columns:minmax(0,1fr);padding:76px 18px 30px;align-items:start}.m.r .tx{order:0}.fg>div{height:92vw;max-height:560px}.big b{font-size:72px}}
+</style>
+<main id="main"></main>
+
+<style>
+#arc{min-height:100svh;padding:96px 40px 50px 120px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.st{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1.5fr);gap:4px 30px;padding:12px 0;align-items:baseline;transition:opacity .4s}
+#stages:hover .st{opacity:.3}#stages .st:hover{opacity:1}
+.st .a{font:400 24px/1.2 var(--y)}.st .b{font-weight:500}
+.st li{display:flex;gap:14px;padding:2px 0}.st li a{color:#111;font:400 20px/1.25 var(--y);width:26px;flex:none}.st li a:hover{color:#f25f60}
+.st li>span{flex:1}.zh .st li .cn{display:inline;font-size:15px;margin-left:8px}
+.end{max-width:860px}.note{color:var(--mid);font-style:italic;max-width:860px}
+@media(max-width:900px){#arc{padding:84px 18px 40px}.st{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="arc">
+<h2>The main line of the year <span class="cn" lang="zh">全年发展主线</span></h2>
+<div id="stages"></div>
+<p class="end blk">Looking back, the first half was mainly the master's courses; the middle of the year concentrated on research; the second half gradually explored a long-term direction; and by the end, a personal system of knowledge and making began to take shape.<span class="cn" lang="zh">纵观这一年，前半年以硕士学习为主，年中集中开展科研，下半年逐渐探索长期研究方向，年末开始构建属于自己的知识与创作体系。</span></p>
+<p class="note blk">Arranged by calendar month. Concrete events, things learned, research progress and real results; plans still unfinished are not counted as results.<span class="cn" lang="zh">按自然月份整理，尽量保留具体事件、学习内容、科研进展和实际成果，不把尚未完成的计划当作成果。</span></p>
+<p class="note blk">Compiled from past conversations and records that could be retrieved. It is not a complete day-by-day archive, so some events may be missing.<span class="cn" lang="zh">以上依据能够检索到的历史对话和已有成果记录整理，并非完整的逐日活动档案，因此仍可能遗漏部分事件。</span></p>
+</section>
+
+<script>
+{
+/* ───────── content ───────── */
+// threads: k knowledge, d deep learning & methods, g gender-inclusive NLP, h human–AI, r robotics, p PhD, a degree & papers, l life & making
+const TH={k:['Knowledge & reasoning','知识与推理'],d:['Deep learning & methods','深度学习与方法'],g:['Gender-inclusive NLP','性别包容 NLP'],h:['Human–AI & cognition','人机协作与认知'],r:['Robotics & embodied AI','机器人与具身智能'],p:['PhD path','博士之路'],a:['Degree & papers','学业与论文'],l:['Life & making','生活与创作']};
+// item: [thread, English, 中文, linked figure part]
+const M=[
+{id:'jan',n:'01',en:'January',cn:'一月',kw:['New term, knowledge graphs, exploring research','新学期、知识图谱、科研探索'],line:['Knowledge representation and knowledge graphs','知识表示与知识图谱'],fig:'graph',
+ hint:['Pull any node; the facts hold together.','拉动任意节点，事实彼此牵连。'],law:['Two stated facts give a third nobody wrote down: the dashed links are inferred from the solid ones.','两条已知事实能推出第三条：虚线由实线推理得到。'],
+ g:[{i:[
+ ['a',"Began the second semester of the MSc in AI at the University of Galway.",'开始高威大学 AI 硕士第二学期的学习。'],
+ ['k','Studied Knowledge Graphs, the Semantic Web, RDF, SPARQL and Ontology systematically.','系统学习 Knowledge Graphs、Semantic Web、RDF、SPARQL、Ontology。','kg'],
+ ['k','Built a framework of the knowledge graph course, with bilingual revision notes.','建立知识图谱课程知识框架及英中双语复习材料。','kg'],
+ ['k','Explored neurosymbolic AI, knowledge representation and logical reasoning.','探索 Neurosymbolic AI、知识表示与逻辑推理。','ns'],
+ ['g','Started following NLP, EDI, bias and fairness as research directions.','开始关注 NLP、EDI、Bias、Fairness 等研究方向。'],
+ ['a','Learned to read the ACL 2025 paper list and pick out interesting work.','学习如何阅读 ACL 2025 论文目录，筛选感兴趣的研究。'],
+ ['a','Looked into the capstone requirements and possible topics.','了解 Capstone 毕业研究的要求及潜在研究方向。'],
+ ['l','Dealt with renting, a deposit negotiation, housing conditions and settling into life abroad.','处理租房、押金协商、住宿环境和异国生活适应问题。']]}]},
+{id:'feb',n:'02',en:'February',cn:'二月',kw:['Deep learning, multi-agent systems, interpretability','深度学习、多智能体、可解释性'],line:['Deep learning and interpretability','深度学习与可解释性'],fig:'attend',
+ hint:['Turn the query; see who it listens to.','转动 query，看它在听谁。'],law:['Attention goes to the keys that point the same way as the query. Lengthen the query and the choice sharpens; shrink it and everyone is heard equally.','注意力流向与 query 同方向的 key；query 越长选择越尖锐，越短则越平均。'],
+ g:[{i:[
+ ['d','Studied the Transformer, encoder-only and decoder-only models systematically.','系统学习 Transformer、Encoder-only、Decoder-only。'],
+ ['d','Understood in depth how fine-tuning differs from in-context learning.','深入理解 Fine-tuning 与 In-context Learning 的区别。'],
+ ['k','Learned multi-agent systems, game theory, Nash equilibrium and minimax.','学习 Multi-Agent Systems、Game Theory、Nash Equilibrium、Minimax。'],
+ ['d','Revisited operations research and classical optimisation methods.','回顾运筹学及经典优化方法。'],
+ ['d','Worked on a research report on explainability (XAI) for vision models.','开展视觉模型可解释性（XAI）研究报告的撰写。'],
+ ['d','Studied sparse autoencoders (SAE), unsupervised concept discovery and causal intervention.','研究 Sparse Autoencoders（SAE）、无监督概念发现与因果干预。'],
+ ['d','Proposed moving from attribution-level to semantic-level explanation.','提出从 Attribution-level Explanation 向 Semantic-level Explanation 改进的研究思路。'],
+ ['l','Moved into a new home and found a new rhythm of life and study.','搬入新住所，逐渐建立新的生活与学习节奏。']]}]},
+{id:'mar',n:'03',en:'March',cn:'三月',kw:['Research begins, neurosymbolic learning, data experiments','科研启动、神经符号学习、数据实验'],line:['Neurosymbolic learning and the start of research','神经符号学习与科研启动'],fig:'sample',
+ hint:['693 terms. Drag a boundary between strata.','693 条术语。拖动分层的边界。'],law:['However the strata are cut, the sample stays at 50 and each stratum keeps its share. The strata sizes here are illustrative.','无论怎样分层，样本始终是 50，各层按比例保留。此处各层大小仅为示意。'],
+ g:[{i:[
+ ['a','Completed and submitted the capstone Project Definition Document (PDD).','完成并提交 Capstone Project Definition Document（PDD）。'],
+ ['g','Formally began research on Chinese gender-inclusive generation.','正式开展中文性别包容生成研究。'],
+ ['g','Classified 693 raw terms; ran a stratified sample of 50 and a translation experiment.','对 693 条原始术语进行分类分析，开展 50 条样本的分层抽样与翻译实验。'],
+ ['g','Compared translation versions for accuracy, naturalness and gender information.','比较不同版本翻译结果的准确性、自然度与性别信息。'],
+ ['g','Found and discussed the difference between structural neutrality and strategic neutralization.','发现并讨论 Structural Neutrality 与 Strategic Neutralization 的区别。'],
+ ['k','Learned Logic Tensor Networks (LTN) and neuro-symbolic learning.','学习 Logic Tensor Networks（LTN）与 Neuro-Symbolic Learning。'],
+ ['k','Wrote and debugged PyTorch code for a neural-logic knowledge graph.','编写、调试神经逻辑知识图谱的 PyTorch 代码。'],
+ ['k','Implemented and verified multi-hop logical reasoning.','实现并验证多跳逻辑推理。'],
+ ['k','Organised predicate, formula, grounding, rule, quantifier and rule-to-loss into one system.','系统整理 Predicate、Formula、Grounding、Rule、Quantifier 与 Rule-to-Loss 的知识体系。']]}]},
+{id:'apr',n:'04',en:'April',cn:'四月',kw:['Presenting, the research frontier, human–AI collaboration','学术汇报、研究前沿、人机协作'],line:['Human–AI collaboration and academic exploration','人机协作与学术探索'],fig:'shift',
+ hint:['Drag the world away from the training data.','把真实世界从训练数据旁拖开。'],law:['The boundary never moved and the model never changed. Only the world shifted, and accuracy fell.','边界没动，模型没变，只是世界移动了，准确率就下降。'],
+ g:[{i:[
+ ['a','Gave the interim course presentation and put its slides and code in order.','完成阶段性课程 Presentation，整理展示文档与代码。'],
+ ['d','Kept moving through the core AI courses and research study.','继续推进 AI 核心课程及研究学习。'],
+ ['d',"Read into Prof. Padhraic Smyth's machine learning research and its recent directions.",'了解 Padhraic Smyth 教授的机器学习研究及近年代表性研究方向。'],
+ ['h','Explored human–AI collaboration and human–AI decision-making in depth.','深入探索 Human–AI Collaboration、Human–AI Decision-Making。'],
+ ['d','Prepared doctoral-level questions for a talk, on distribution shift, robustness and generalization.','为学术讲座准备博士研究层次的问题，关注 Distribution Shift、Robustness 与 Generalization。'],
+ ['h','Looked for links between cognitive science and artificial intelligence.','探索认知科学与人工智能之间的联系。'],
+ ['p','Began comparing US universities on research strength and PhD opportunities.','开始比较美国不同大学的研究实力及博士发展机会。'],
+ ['l','Went through some emotional ups and downs, and thought about attraction, trust and emotional boundaries between people.','经历一些情感波动，并思考人与人之间的吸引、信任和情感边界。']]}]},
+{id:'may',n:'05',en:'May',cn:'五月',kw:['Final exams, research method, research ability','期末考试、科研方法、研究能力'],line:['Courses, exams and research method','课程考试与科研方法'],fig:'descent',
+ hint:['Lift the ball and let it go.','提起小球，然后放手。'],law:['Each step follows only the local slope, so where you start decides which valley you end in.','每一步只看脚下的坡度，所以起点决定了最终落入哪个谷底。'],
+ g:[{i:[
+ ['a',"Finished the final exams of the master's second semester.",'完成硕士第二学期期末考试阶段。'],
+ ['a','Courses covered: Deep Learning, Advanced NLP, Reinforcement Learning, Agents, Knowledge Graphs.','涉及 Deep Learning、Advanced NLP、Reinforcement Learning、Agents、Knowledge Graphs 等课程。'],
+ ['d','Revisited derivatives, gradient descent and how neural networks train.','回顾导数、梯度下降与神经网络训练机制。'],
+ ['l','Learned GeoGebra and made a syntax cheat sheet for visualising mathematics.','学习 GeoGebra，并整理数学可视化语法速查表。'],
+ ['d','Debugged the code of the RAG and second-pass projects.','开展 RAG 和 Second-pass 项目的代码调试。'],
+ ['d','Talked with reinforcement learning and algorithm researchers about generative models, fine-tuning and catastrophic forgetting.','与强化学习及算法研究者交流生成模型、Fine-tuning、灾难性遗忘等问题。'],
+ ['d','Studied failure analysis in depth.','深入学习 Failure Analysis（失败分析）。'],
+ ['d','Mapped the method of AI research: problem formulation, hypothesis, baseline, ablation, evaluation, mechanism analysis.','系统梳理 AI 科研方法：Problem Formulation、Hypothesis、Baseline、Ablation、Evaluation、Mechanism Analysis。'],
+ ['d','Began, more deliberately, to understand AI from a research angle and not only a course angle.','开始更加有意识地从科研角度，而不仅是课程角度理解 AI。']]}]},
+{id:'jun',n:'06',en:'June',cn:'六月',kw:['Grades confirmed, capstone, career choices','成绩确认、毕业研究、职业选择'],line:['Academic results and capstone research','学业成果与毕业研究'],fig:'optimum',
+ big:[['86','Optimisation'],['86','Deep Learning']],
+ hint:['Turn the arrow: what do you want more of?','转动箭头：你更想要什么？'],law:['The possible region never changes. Turn what you value and the best answer stays at a corner, then suddenly jumps to the next.','可行域不变；改变看重的方向，最优解先停在一个角上，然后突然跳到下一个角。'],
+ g:[{i:[
+ ['a','Two core modules confirmed at 86.','确认两门核心课程取得 86 分的成绩。'],
+ ['g','Studied existing gender-inclusive generation methods in depth.','深入研究已有 Gender-inclusive Generation 方法。'],
+ ['g','Analysed RAG, CoT, verifiers and similar mechanisms, and their limits.','分析 RAG、CoT、Verifier 等机制及其局限。'],
+ ['g','Carried out the capstone literature review.','开展 Capstone Literature Review。'],
+ ['g','Found that English gender-inclusive methods cannot simply be translated into Chinese.','发现英文性别包容生成方法不能简单通过翻译迁移至中文。'],
+ ['g','Began looking for an entry point that belongs to the Chinese language itself.','开始探索具有中文语言特点的研究切入点。'],
+ ['p','Learned about Rinn AI and PhD opportunities at the University of Galway.','了解 Rinn AI 及高威大学博士研究机会。'],
+ ['p','Assessed my own engineering background, grades and strength as a PhD applicant.','评估自己的工程背景、学术成绩和博士申请竞争力。'],
+ ['p','Planned graduation, residence, PhD applications and career as one whole.','系统规划毕业、居留、博士申请与未来职业发展。']]}]},
+{id:'jul',n:'07',en:'July',cn:'七月',kw:['Research breakthrough, defining the problem, peer review','研究突破、问题定义、论文评审'],line:['Finding the problem, and a new idea','问题发现与研究创新'],fig:'gate',
+ hint:['Drag the line between KEEP and EDIT.','拖动 KEEP 与 EDIT 之间的分界。'],law:['Edit everything and neutral sentences get damaged; edit nothing and bias stays. The first question is whether to intervene at all. Synthetic sentences.','全部改写会损伤本来中性的句子，全部不改则偏见仍在。首先要问的是：有没有必要干预。句子为合成示意。'],
+ g:[{i:[
+ ['g','Searched the latest literature on gender-inclusive generation.','开展最新 Gender-inclusive Generation 研究文献检索。'],
+ ['g','Studied over-neutralisation and information loss in LLMs in depth.','深入研究 LLM 过度中性化与信息损失问题。','edit'],
+ ['g','Found that asking a model to “judge first, then rewrite” improves results.','发现要求模型“先判断，再改写”能够改善结果。'],
+ ['g','Analysed why some models never ask whether debiasing is needed.','分析为什么一些模型不会主动判断是否有必要进行去偏。','edit'],
+ ['g','Gradually made the idea of intervention necessity clear.','逐渐明确 Intervention Necessity（干预必要性）的研究思想。','keep'],
+ ['g','Explored function-aware rewriting and the KEEP / EDIT decision.','探索 Function-aware Rewriting、KEEP / EDIT Decision。','keep'],
+ ['k','Assessed what knowledge graphs really add to Chinese gender-inclusive generation.','评估 Knowledge Graph 在中文性别包容生成中的真实价值。'],
+ ['a','Worked through the ARR reviews of the Scenario Collapse paper.','处理 Scenario Collapse 论文的 ARR 评审意见。'],
+ ['a','Handled a grade review for the Agents and Reinforcement Learning course.','处理 Agents and Reinforcement Learning 课程成绩复核。'],
+ ['p','Started preparing PhD applications in earnest.','开始更加实质性地准备博士申请。'],
+ ['l','Moved house and rearranged research life.','搬家并重新安排研究生活。']]}]},
+{id:'aug',n:'08',en:'August',cn:'八月',kw:['Experiments, paper writing, viva','科研实验、论文撰写、毕业答辩'],line:['Large-scale experiments and the viva','大规模实验与毕业答辩'],lead:['One of the most research-intensive months of the year.','这是全年科研工作最集中的月份之一。'],fig:'flow',
+ hint:['Slide the gate: how much should be protected?','滑动闸门：应当保护多少？'],law:['What the gate protects never reaches the rewriter; what the verifier rejects goes round again. A schematic with eleven streams, not experimental results.','被闸门保护的句子不会进入改写器，被验证器退回的会再走一遍。十一股流仅为示意，并非实验结果。'],
+ g:[{i:[
+ ['g','Completed the PAIFAR main experiment in Chinese, with baseline and ablation experiments.','完成 PAIFAR 中文主实验、Baseline 和 Ablation 实验。'],
+ ['g','Ran the full overcorrection evaluation on 11 LLMs.','运行 11 个 LLM 模型的全量过度纠偏评估。','in'],
+ ['g','Built and evaluated the protection-aware gate.','构建并评估 Protection-aware Gate。','gate'],
+ ['g','Ran the adaptive rewriter and verifier experiments.','开展 Adaptive Rewriter 与 Verifier 实验。','rw'],
+ ['g','Gathered the results and analysed where models failed.','汇总实验结果、分析模型失败案例。'],
+ ['g','Improved and organised the research code, GitHub repository and experiment resources.','优化和整理研究代码、GitHub 仓库及实验资源。'],
+ ['a','Put together <i>Capstone Research Journey</i>.','整理 <i>Capstone Research Journey</i>。'],
+ ['a','Prepared the SPELLL version of the paper.','准备 SPELLL 论文版本。'],
+ ['a','Moved the STATEFLOW paper revisions forward.','推进 STATEFLOW 相关论文修订。'],
+ ['a','Completed the capstone viva on 31 August.','8 月 31 日完成 Capstone Viva。'],
+ ['p','Met setbacks with PhD applications and recommendation letters.','经历博士申请及推荐信方面的挫折。']]}]},
+{id:'sep',n:'09',en:'September',cn:'九月',kw:['Completing the framework, new methods, spoken English','研究体系完善、方法创新、英语训练'],line:['Theory and method made complete','理论框架与方法完善'],fig:'loop',
+ hint:['Push one point of the loop outward and let go.','把环上一点向外推，然后放手。'],law:['A push anywhere travels the whole loop and comes back to where it began. Here each lap returns weaker; a stronger loop would amplify it. 717 dots, one per golden negative.','任意一处的推动都会绕环一周回到起点。这里每圈减弱，若环路更强则会被放大。717 个点对应 717 条 Golden Negative。'],
+ g:[{i:[
+ ['g',"Refined PAIFAR's framework and theoretical basis.",'进一步完善 PAIFAR 的研究框架与理论依据。'],
+ ['g','Built a two-layer overcorrection taxonomy.','构建两层 Overcorrection Taxonomy。'],
+ ['g','Organised the classification of 717 golden negatives.','整理 717 条 Golden Negative 的分类体系。','dots'],
+ ['g','Separated local repair from proposition reconstruction.','区分 Local Repair 与 Proposition Reconstruction。'],
+ ['g','Refined the evaluation criteria for each type of rewriting.','完善不同改写类型对应的评估标准。'],
+ ['g','Studied semantic relations, discourse scope, sufficiency of evidence and when gender information is justified.','深入研究语义关系、话语作用域、证据充分性及性别信息合理性。'],
+ ['k','Explored joining the next stage of PAIFAR with knowledge graphs and ontology reasoning.','探索 PAIFAR 后续研究与 Knowledge Graph、Ontology Reasoning 的结合。'],
+ ['h','Thought about the feedback between biology, cognition, culture, language, corpora and AI models.','思考生理、认知、文化、语言、语料与 AI 模型之间的反馈关系。','ring'],
+ ['l','Did focused practice in spoken English.','进行英语口语专项练习。'],
+ ['l','Returned to China and carried on with research work.','回到中国，并继续开展科研相关工作。'],
+ ['l','Explored photographic taste and artistic expression.','进行摄影审美与艺术表达方面的探索。']]}]},
+{id:'oct',n:'10',en:'October',cn:'十月',kw:['Cognitive science, reliable AI, knowledge systems','认知科学、可靠 AI、知识系统'],line:['Cognitive science and reliable AI','认知科学与可靠 AI'],fig:'anchor',
+ hint:["Drag the AI's answer far from your own.",'把 AI 的答案拖离你自己的答案。'],law:["See the AI's answer first and yours is dragged along with it. Think first and you still move, but less. The two pull strengths (60% and 20%) are assumed for illustration.",'先看 AI 的答案，你的判断会被拖走；先独立思考，也会移动，但少得多。两种拉力（60% 与 20%）为示意假设。'],
+ g:[{i:[
+ ['a','Moved the SPELLL camera-ready paper forward; 3 October was the submission milestone.','推进 SPELLL Camera-ready 论文，10 月 3 日为相关提交节点。'],
+ ['h','Studied <i>Thinking, Fast and Slow</i> systematically.','系统学习《思考，快与慢》。'],
+ ['h','Studied the anchoring effect, cognitive forcing and trust calibration.','研究 Anchoring Effect、Cognitive Forcing、Trust Calibration。','first'],
+ ['h','Understood AI overreliance in depth.','深入理解 AI Overreliance（AI 过度依赖）。','first'],
+ ['h','Learned about ARMADA, multi-agent debate and human–AI joint decision-making.','学习 ARMADA、多智能体辩论与人机协同决策。'],
+ ['h','Formed a habit of mind: think independently first, then compare with the AI.','形成“先独立思考，再比较 AI 答案”的意识。','think'],
+ ['d','Mapped the main research directions of optimization afresh.','重新系统梳理 Optimization 的主要研究方向。'],
+ ['l','Built a personal Reminder Wall.','建设个人 Reminder Wall。'],
+ ['l','Made a bilingual Food & Nutrition site and a daily food log.','制作 Food & Nutrition 双语网页及每日食物记录工具。'],
+ ['p','Kept exploring directions for a PhD in AI.','继续探索 AI 博士研究方向。']]}]},
+{id:'nov',n:'11',en:'November',cn:'十一月',kw:['PhD applications, robotics research, a change of path','博士申请、机器人研究、职业转型'],line:['Robotics research and PhD applications','机器人研究与博士申请'],fig:'meta',
+ hint:['Move the starting point among eight interests.','在八个研究兴趣之间移动起点。'],law:['A good start is not the one that solves a single task, but the one from which every task is a few steps away. That is the idea behind meta-learning.','好的起点不是解决某一个任务的点，而是离每个任务都只差几步的点：这就是元学习的思想。'],
+ g:[{i:[
+ ['r','Explored the robotics AI research landscape systematically.','系统探索 Robotics AI Research Landscape。'],
+ ['r','Defined and gradually focused on eight research interests:','明确并逐渐聚焦以下研究兴趣：']],
+ names:[['Generalization','t0'],['Transfer Learning','t1'],['Meta-Learning','t2'],['Fast Adaptation','t3'],['Reasoning & Decision-Making','t4'],['Embodied AI','t5'],['Robot Learning','t6'],['Vision-Language-Action Models','t7']]},
+ {i:[
+ ['p','Searched for PhD openings in Europe and elsewhere.','检索欧洲及其他地区的博士研究机会。'],
+ ['p','Refined the academic CV, research interests, SOP and application materials.','完善学术 CV、研究兴趣介绍、SOP 及申请材料。'],
+ ['p','Contacted potential supervisors and referees.','联系潜在导师及推荐人。'],
+ ['p','Submitted the ETH Zurich PhD application on 27 November.','11 月 27 日提交 ETH Zurich 相关博士申请。'],
+ ['p','Prepared applications to EPFL and other universities.','准备 EPFL 等学校的博士申请。'],
+ ['p','Handled difficulties with recommendation letters, and reflected on communicating in academic English.','处理推荐信方面的困难，并反思学术英语沟通能力。'],
+ ['l','Made a plan to improve spoken English and listening.','制定英语口语和听力提升计划。'],
+ ['a','Began work on the Springer proofs on 30 November.','11 月 30 日开始处理 Springer 论文校样。'],
+ ['l','Kept up photography, above all autumn landscapes.','继续摄影创作，尤其是秋季自然景观。']]}]},
+{id:'dec',n:'12',en:'December',cn:'十二月',kw:['Academic results, embodied AI, personal making and bringing knowledge together','学术成果、具身智能、个人创造与知识整合'],line:['Embodied AI, knowledge integration and personal making','具身智能、知识整合与个人创造'],lead:['The richest month of the year for exploration and personal projects.','这是全年探索和个人项目最丰富的月份。'],fig:'lens',
+ big:[['76.78','First Class Honours']],
+ hint:['Move the lens over 118 papers.','在 118 篇论文上移动透镜。'],law:['A map shows everything at once; a lens makes room where you look, by squeezing everything else. The positions of the 118 dots are illustrative.','地图一次呈现全部；透镜为你注视的地方腾出空间，代价是压缩其余部分。118 个点的位置仅为示意。'],
+ g:[{h:['Academic results','学术成果'],i:[
+ ['a',"Final master's average confirmed: <b>76.78, First Class Honours</b>.",'确认硕士最终均分 76.78，First Class Honours。'],
+ ['a','Finished checking the PAIFAR proofs and returned corrections.','完成 PAIFAR 论文校样检查及修改反馈。'],
+ ['a','Prepared the SPELLL oral presentation.','准备 SPELLL Oral Presentation。'],
+ ['g','Thought further about gender bias, completeness of information and the social effects of overcorrection.','进一步思考 Gender Bias、信息完整性及过度纠偏的社会影响。'],
+ ['g','Put together <i>Beyond Research: Personal Views on Bias</i>.','整理 <i>Beyond Research: Personal Views on Bias</i>。'],
+ ['g','Organised a research map of about 118 papers on bias.','系统整理包含约 118 篇 Bias 论文的研究地图。'],
+ ['p','Kept several PhD applications and research job searches moving.','继续推进多个博士申请及研究岗位检索。']]}]},
+{id:'dec-embodied',sub:1,nav:'Embodied AI',fig:'arms',
+ hint:['Move the goal the hand is looking at.','移动手所注视的目标。'],law:["Mirror the human's joint angles and the robot misses (dashed arm), because its links have other lengths. Copy the goal and it arrives with angles of its own.",'镜像照抄人的关节角度，机器人会偏离目标（虚线），因为连杆长度不同；传递目标，它会用自己的角度到达。'],
+ g:[{h:['December · Embodied AI and robot learning','十二月 · 具身智能与机器人学习'],p:['Read and studied systematically:','系统阅读和研究：'],th:'r',
+ names:[['Project Aria'],['Ego-Exo4D'],['Nymeria'],['EgoMimic'],['EgoScale'],['Egoverse'],['EGO4WAM'],['GazeWAM'],['EMBODY'],['RoboDojo']]},
+ {p:['Explored in depth:','深入探索：'],th:'r',names:[['Egocentric Vision','human'],['World Action Models'],['World Models'],['Human-to-Robot Transfer','robot'],['Gaze Ray & Intention','gaze'],['Skill Transfer','robot'],['Vision-Language-Action'],['Sim-to-Real']]},
+ {i:[['r','Finished a knowledge map of robotics papers, and visual summaries of the core contributions of several of them.','完成机器人论文知识地图与多篇论文核心贡献可视化整理。']]}]},
+{id:'dec-ai',sub:1,nav:'AI, deeper',fig:'match',
+ hint:['Drag time back and forth.','来回拖动时间。'],law:['Every point travels a straight line from noise to form at constant speed. Flow matching learns that velocity, then follows it.','每个点都沿直线匀速从噪声走向形状；Flow Matching 学的就是这个速度，然后顺着它走。'],
+ g:[{h:['December · AI knowledge, deeper','十二月 · AI 知识深化'],i:[
+ ['r','The essential difference between JEPA and Cosmos.','JEPA 与 Cosmos 的本质区别。'],
+ ['d','Autoregressive generation and diffusion.','Autoregressive Generation 与 Diffusion。'],
+ ['d','The flow matching algorithm, with a Python implementation.','Flow Matching 算法及 Python 实现。'],
+ ['r','Forward dynamics and inverse dynamics.','Forward Dynamics 与 Inverse Dynamics。'],
+ ['d','Metric learning and contrastive learning.','Metric Learning 与 Contrastive Learning。'],
+ ['d','Scaling laws.','Scaling Law。'],
+ ['r','6-DoF, 22-DoF, SLAM and robot action spaces.','6-DoF、22-DoF、SLAM 与机器人动作空间。']]}]},
+{id:'dec-making',sub:1,nav:'Making',fig:'ascii',
+ hint:['Carry the light around.','拿着光走一圈。'],law:['Only letters, no lines: form appears because density follows light.','只有字符，没有线条：密度随光而变，形体便浮现出来。'],
+ g:[{h:['December · Personal sites and making','十二月 · 个人网站与创作'],sites:[['xskong 0o0','Photography · paper-cutting · video · life','摄影 · 剪纸 · 视频 · 生活'],['Merry Muse','Algorithms · AI · visual knowledge','算法 · AI · 知识可视化']],th:'l'},
+ {h:['Personal learning tools, as they stand','个人学习工具 · 实际进展'],sites:[['X Lexicon','Look up, save and learn words, with data synced across devices','查词、收藏、词汇学习及跨端数据同步'],['Musings','Thoughts recorded, knowledge reviewed, with use counts and random recall','随想记录、知识复习、应用次数及随机回顾机制'],['X Spoken','A training framework and content library for spoken English','搭建英语口语训练框架及内容知识库'],['Knowledge Maps','Paper maps, concept maps and HTML knowledge pages','论文地图、概念图、HTML 知识页面']],th:'l'}]}
+];
+const STAGES=[['Jan–Mar','1–3 月','Gathering knowledge','知识积累',0,3],['Apr–Jun','4–6 月','Putting it to use','知识运用',3,6],['Jul–Sep','7–9 月','Research and new ideas','科研创新',6,9],['Oct–Nov','10–11 月','Widening the direction','方向拓展',9,11],['Dec','12 月','Knowledge integration and a personal system','知识整合与个人体系构建',11,12]];
+
+/* ───────── page ───────── */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const bi=(e,c)=>e+(c?` <span class="cn" lang="zh">${c}</span>`:'');
+let zh=false;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const MM=M.filter(m=>!m.sub);
+let flip=Math.random()<.5;
+$('#main').innerHTML=M.map(m=>{
+ flip=!flip;
+ const head=m.sub?'':`<h2>${bi(`${m.n} · ${m.en}`,m.cn)}</h2><p class="line">${bi(...m.line)}</p><p class="kw">${bi(...m.kw)}</p>${m.lead?`<p class="blk" style="margin-bottom:10px">${bi(...m.lead)}</p>`:''}`;
+ const big=m.big?`<div class="big">${m.big.map(b=>`<div><b>${b[0]}</b>${b[1]}</div>`).join('')}</div>`:'';
+ const body=m.g.map(g=>(g.h?(m.sub&&g===m.g[0]?`<h2 style="margin-bottom:10px">${bi(...g.h)}</h2>`:`<h3>${bi(...g.h)}</h3>`):'')
+  +(g.p?`<p class="blk" style="margin-top:14px">${bi(...g.p)}</p>`:'')
+  +(g.i?`<ul>${g.i.map(i=>`<li data-th="${i[0]}"${i[3]?` data-p="${i[3]}"`:''}>${bi(i[1],i[2])}</li>`).join('')}</ul>`:'')
+  +(g.names?`<ul class="names">${g.names.map(x=>`<li data-th="${g.th||'r'}"${x[1]?` data-p="${x[1]}"`:''}>${x[0]}</li>`).join('')}</ul>`:'')
+  +(g.sites?`<ul>${g.sites.map(s=>`<li class="site" data-th="${g.th}"><b>${s[0]}</b><br>${bi(s[1],s[2])}</li>`).join('')}</ul>`:'')).join('');
+ return `<section class="m${flip?' r':''}" id="${m.id}"><div class="tx">${head}${big}${body}</div><div class="fg"><div data-fig="${m.fig}"></div><p class="cap" aria-live="polite"></p></div></section>`}).join('');
+$('#nav').innerHTML=`<a href="#year">Year</a>`+M.map(m=>`<a href="#${m.id}">${m.sub?'&nbsp; '+m.nav:m.en}</a>`).join('')+`<a href="#arc">Main line</a>`;
+$('#stages').innerHTML=STAGES.map(s=>`<div class="st"><div class="a">${bi(s[0],s[1])}</div><div class="b blk">${bi(s[2],s[3])}</div><ul>${MM.slice(s[4],s[5]).map(m=>`<li><a href="#${m.id}">${m.n}</a><span>${bi(...m.line)}</span></li>`).join('')}</ul></div>`).join('');
+
+/* ───────── figure engine ───────── */
+let c,K=1,hov=null;                      // current context, scale, focused part
+const TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t,R=Math.random;
+const A=(p,a=1)=>hov&&hov!==p?a*.18:a;    // fade everything except the focused part
+const ink=a=>`rgba(0,0,0,${clamp(a,0,1)})`;
+const L=(x,y,u,v,w=.8,a=1,d)=>{c.beginPath();c.setLineDash(d?d.map(q=>q/K):[]);c.moveTo(x,y);c.lineTo(u,v);c.lineWidth=w/K;c.strokeStyle=ink(a);c.stroke();c.setLineDash([])};
+const P=(pts,w=.8,a=1,close,fill,d)=>{c.beginPath();c.setLineDash(d?d.map(q=>q/K):[]);pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));if(close)c.closePath();if(fill){c.fillStyle=ink(fill);c.fill()}if(w){c.lineWidth=w/K;c.strokeStyle=ink(a);c.stroke()}c.setLineDash([])};
+const C=(x,y,r,a=1,hollow)=>{c.beginPath();c.arc(x,y,Math.max(r,.01),0,TAU);if(hollow){c.fillStyle='#fff';if(hollow!==2)c.fill();c.lineWidth=.9/K;c.strokeStyle=ink(a);c.stroke()}else{c.fillStyle=ink(a);c.fill()}};
+const T=(s,x,y,al='center',a=.75,sz=15,halo=true)=>{if(Array.isArray(s))s=zh?s[0]+' '+s[1]:s[0];const f=Math.max(sz,sz*K)/K;c.font=`${f}px Lora,"Songti SC","Noto Serif SC","Noto Serif CJK SC",serif`;c.textAlign=al;c.textBaseline='middle';if(halo){c.lineWidth=5/K;c.strokeStyle='#fff';c.lineJoin='round';c.strokeText(s,x,y)}c.fillStyle=ink(a);c.fillText(s,x,y)};
+const N=(s,x,y,al='center',a=1,sz=44)=>{c.font=`300 ${sz}px "Yanone Kaffeesatz",sans-serif`;c.textAlign=al;c.textBaseline='middle';c.fillStyle=ink(a);c.fillText(s,x,y)};
+const H=(x,y,t,a=1)=>{C(x,y,5.5/Math.min(K,1),a);C(x,y,(11+2.5*Math.sin(t*1.6))/Math.min(K,1),a*.35,2)};
+
+class Fig{
+ constructor(el,make,cap,hint,law,opt={}){
+  Object.assign(this,{el,make,cap,hint,law,opt});
+  this.cv=document.createElement('canvas');el.append(this.cv);
+  this.cv.tabIndex=0;this.cv.setAttribute('role','img');this.cv.setAttribute('aria-label',hint[0]+' '+law[0]);
+  this.reset();this.grow=0;this.t=0;this.on=false;this.say();
+  new ResizeObserver(()=>{this.size();this.paint(0)}).observe(el);
+  new IntersectionObserver(e=>{this.on=e[e.length-1].isIntersecting;if(this.on)this.loop()},{threshold:.12}).observe(el);
+  const v=this.cv;
+  v.addEventListener('pointerdown',e=>{const p=this.at(e);this.down=[e.clientX,e.clientY];this.moved=false;const h=this.hit(p,e.pointerType==='touch'?34:22);if(h){this.h=h;this.off=[h.x-p[0],h.y-p[1]];v.setPointerCapture(e.pointerId)}});
+  v.addEventListener('pointermove',e=>{const p=this.at(e);if(this.down&&Math.hypot(e.clientX-this.down[0],e.clientY-this.down[1])>4)this.moved=true;
+   if(this.h){if(this.moved){this.frozen=false;this.say();this.f.drag(this.h.id,p[0]+this.off[0],p[1]+this.off[1]);this.kick()}return}
+   const h=this.hit(p,22);v.style.cursor=h?'grab':'default';this.hv=(h&&h.p)||(this.f.part&&this.f.part(...p))||null;if(this.opt.over)this.opt.over(this.hv);this.kick()});
+  const up=()=>{if(this.h&&this.f.drop)this.f.drop(this.h.id);this.h=null;this.down=null};
+  v.addEventListener('pointerup',e=>{const m=this.moved;up();if(!m)this.click(this.at(e))});
+  v.addEventListener('pointercancel',up);
+  v.addEventListener('pointerleave',()=>{if(!this.h){this.hv=null;if(this.opt.over)this.opt.over(null);this.kick()}});
+  v.addEventListener('dblclick',()=>{if(this.opt.click)return;this.reset();this.frozen=false;this.grow=0;this.say();this.kick()});
+  v.addEventListener('touchstart',e=>{if(!this.opt.raw&&this.hit(this.at(e.touches[0]),34))e.preventDefault()},{passive:false});
+  v.addEventListener('keydown',e=>{const d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];
+   if(d){e.preventDefault();const h=this.f.hs()[0];this.f.drag(h.id,h.x+d[0],h.y+d[1]);if(this.f.drop)this.f.drop(h.id);this.kick()}
+   if(e.key==='Enter'&&!this.opt.click)this.click()});
+ }
+ reset(){this.f=this.make(this)}
+ size(){const d=Math.min(devicePixelRatio||1,2),w=this.el.clientWidth,h=this.el.clientHeight;this.cv.width=w*d;this.cv.height=h*d;
+  if(this.opt.raw){this.k=1;this.ox=this.oy=0;this.W=w;this.H=h}else{this.k=Math.min(w/600,h/560);this.ox=(w-600*this.k)/2;this.oy=(h-560*this.k)/2}this.d=d}
+ at(e){const r=this.cv.getBoundingClientRect();return[(e.clientX-r.left-this.ox)/this.k,(e.clientY-r.top-this.oy)/this.k]}
+ hit(p,r){let b=null,bd=r/Math.min(this.k,1);for(const h of this.f.hs()){const d=Math.hypot(h.x-p[0],h.y-p[1]);if(d<bd){bd=d;b=h}}return b}
+ click(p){if(this.opt.click)return this.opt.click(this.hv,p);this.frozen=!this.frozen;this.say();this.kick()}
+ say(){const s=this.frozen?this.law:this.hint;this.cap.innerHTML=bi(...s)+(this.frozen?'':bi(' Click for the idea, double-click to start again.','点击看原理，双击重来。'));if(this.opt.raw)this.cap.innerHTML=bi(...this.hint)}
+ kick(){if(still)this.paint(.016)}
+ paint(dt){if(!this.k)return;c=this.cv.getContext('2d');K=this.k;hov=this.hv||this.ext||null;c.setTransform(this.d,0,0,this.d,0,0);c.clearRect(0,0,this.cv.width,this.cv.height);c.translate(this.ox,this.oy);c.scale(this.k,this.k);
+  const g=still?1:this.grow,e=1-(1-g)**3;this.f.draw(this.t,e,this.frozen?0:dt,this)}
+ loop(){if(this.run)return;if(still){for(let i=0;i<120;i++)this.paint(.016);return}this.run=true;let last=performance.now();
+  const step=n=>{if(!this.on){this.run=false;return}const dt=Math.min(.033,(n-last)/1000);last=n;if(!this.frozen)this.t+=dt;this.grow=Math.min(1,this.grow+dt/1.8);this.paint(dt);requestAnimationFrame(step)};requestAnimationFrame(step)}
+}
+const softmax=a=>{const m=Math.max(...a),e=a.map(x=>Math.exp(x-m)),s=e.reduce((p,q)=>p+q);return e.map(x=>x/s)};
+
+const F={
+// January: a small knowledge graph with springs; dashed links are inferred
+graph(){
+ const n=[['Knowledge Graph','kg'],['RDF','kg'],['SPARQL','kg'],['Ontology','kg'],['Semantic Web','kg'],['Logical reasoning','ns'],['Neurosymbolic AI','ns']].map((a,i)=>{const q=i*TAU/6+R()*.5;return{s:a[0],p:a[1],x:300+(i?170*Math.cos(q):0),y:280+(i?150*Math.sin(q):0),u:0,v:0}});
+ const E=[[0,1,'stored as'],[2,1,'queries'],[3,0,'gives schema to'],[4,1,'built on'],[5,3,'uses'],[6,5,'combines']],I=[[2,0],[5,0]];let held=-1;
+ return{draw(t,g,dt){
+  if(dt)for(let it=0;it<2;it++){
+   for(const a of n)for(const b of n)if(a!==b){let dx=a.x-b.x,dy=(a.y-b.y)*1.25,d=Math.hypot(dx,dy)+.1;const f=11000/d/d;a.u+=dx/d*f*.16;a.v+=dy/d*f*.16}
+   for(const[i,j]of E){const a=n[i],b=n[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)+.1,f=(d-195)*.006;a.u+=dx/d*f;a.v+=dy/d*f;b.u-=dx/d*f;b.v-=dy/d*f}
+   n.forEach((a,i)=>{a.u+=(300-a.x)*.0006+Math.sin(t*.7+i*2)*.006;a.v+=(280-a.y)*.0009+Math.cos(t*.6+i)*.006;a.u*=.9;a.v*=.9;if(i!==held){a.x=clamp(a.x+a.u,70,530);a.y=clamp(a.y+a.v,40,520)}})}
+  I.forEach(([i,j])=>L(n[i].x,n[i].y,n[j].x,n[j].y,1,.5*g*A(n[i].p),[3,6]));
+  E.forEach(([i,j,s],q)=>{const a=n[i],b=n[j],k=clamp(g*2-q*.15,0,1);L(a.x,a.y,mix(a.x,b.x,k),mix(a.y,b.y,k),.9,A(a.p,.7));if(k>=1)T(s,mix(a.x,b.x,.5),mix(a.y,b.y,.5),'center',A(a.p,.5),13)});
+  n.forEach((a,i)=>{C(a.x,a.y,i?4:6,A(a.p,g));T(a.s,clamp(a.x,K<.75?105:60,K<.75?495:540),a.y-17,'center',A(a.p,g*.95),15)})},
+  hs:()=>n.map((a,i)=>({x:a.x,y:a.y,id:i,p:a.p})),drag(i,x,y){held=i;n[i].x=clamp(x,60,540);n[i].y=clamp(y,40,520);n[i].u=n[i].v=0},drop(){held=-1}}},
+// February: scaled dot-product attention in two dimensions
+attend(){
+ const r0=R()*TAU,ks=['animal','street','crossed','tired','because'].map((s,i)=>{const q=r0+i*TAU/5+R()*.5,r=150+R()*60;return{s,x:r*Math.cos(q),y:r*Math.sin(q)*.95}});
+ const q0=r0+R()*2;let q={x:80*Math.cos(q0),y:80*Math.sin(q0)};
+ return{draw(t,g){c.save();c.translate(300,275);
+  const w=softmax(ks.map(k=>(q.x*k.x+q.y*k.y)/6500));let ox=0,oy=0;
+  C(0,0,210*g,.08,2);C(0,0,105*g,.08,2);
+  ks.forEach((k,i)=>{ox+=w[i]*k.x;oy+=w[i]*k.y;L(0,0,k.x*g,k.y*g,.6,.2);L(q.x,q.y,mix(q.x,k.x,g),mix(q.y,k.y,g),.4+w[i]*12,.15+w[i]*.7);});
+  ks.forEach((k,i)=>{C(k.x*g,k.y*g,4+w[i]*10,.35+w[i]*.65);const s=Math.hypot(k.x,k.y),z=1+34/s;T(`${k.s} ${Math.round(w[i]*100)}%`,k.x*z,k.y*z,'center',.45+w[i]*.55)});
+  L(0,0,q.x,q.y,1.3,.9);C(ox,oy,7+Math.sin(t*2),.9,1);T(['result','结果'],ox,oy+21,'center',.6,14);H(q.x,q.y,t);T('“it”',q.x*.5-q.y*.16,q.y*.5+q.x*.16,'center',1);c.restore()},
+  hs:()=>[{x:300+q.x,y:275+q.y,id:0}],drag(_,x,y){const a=Math.atan2(y-275,x-300),d=clamp(Math.hypot(x-300,y-275),8,200);q={x:d*Math.cos(a),y:d*Math.sin(a)}}}},
+// March: 693 = 33 × 21 dots, 50 sampled proportionally by stratum
+sample(){
+ const key=Array.from({length:693},R);let b=[6+R()*4|0,15+R()*4|0,24+R()*4|0];const o=18,x0=12,y0=60;
+ return{draw(t,g){const e=[0,...b,33],n=[0,1,2,3].map(i=>(e[i+1]-e[i])*21),q=n.map(v=>v*50/693),al=q.map(Math.floor);
+  let left=50-al.reduce((a,v)=>a+v);[0,1,2,3].sort((i,j)=>(q[j]%1)-(q[i]%1)).slice(0,left).forEach(i=>al[i]++);
+  const on=new Set;for(let s=0;s<4;s++){const id=[];for(let x=e[s];x<e[s+1];x++)for(let y=0;y<21;y++)id.push(x*21+y);id.sort((i,j)=>key[i]-key[j]).slice(0,al[s]).forEach(i=>on.add(i))}
+  for(let i=0;i<693;i++){const x=i/21|0,y=i%21,k=clamp(g*2-key[i],0,1),f=on.has(i),s=e.findIndex((v,j)=>x<e[j+1]);C(x0+x*17.8+3,y0+y*o+(1-k)*60*(key[i]-.5),f?5+.8*Math.sin(t*1.5+key[i]*9):1.7,k*(f?1:[.3,.45,.22,.38][s]))}
+  for(let s=0;s<4;s++){const m=x0+(e[s]+e[s+1])/2*17.8-6;T(String(n[s]),m,462,'center',.55,14);N(al[s],m,496,'center',1,38)}
+  b.forEach((v,i)=>{const x=x0+v*17.8-6;L(x,40,x,448,.9,.7);H(x,36,t+i)});T(['50 in the sample, always','样本始终 50 条'],300,536,'center',.6,14)},
+  hs:()=>b.map((v,i)=>({x:x0+v*17.8-6,y:36,id:i})),drag(i,x){b[i]=clamp(Math.round((x-x0+6)/17.8),(i?b[i-1]:0)+2,(i<2?b[i+1]:33)-2)}}},
+// April: distribution shift against a fixed boundary
+shift(){
+ const sg=.8,Phi=z=>{const u=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d*u*(.3193815+u*(-.3565638+u*(1.781478+u*(-1.821256+u*1.330274))));return z>0?1-p:p};
+ let s=.25+R()*.3;const X=v=>300+v*72,B=(v,m)=>Math.exp(-((v-m)**2)/2/sg/sg)*230,by=430;
+ return{draw(t,g){const z=s+Math.sin(t*.8)*.03,acc=(Phi((1-z)/sg)+Phi((1+z)/sg))/2;
+  const curve=(m,a,b)=>{const o=[];for(let v=a;v<=b+.001;v+=.06)o.push([X(v),by-B(v,m)*g]);return o};
+  for(const m of[-1,1])P(curve(m,-4,4),.8,.35,0,0,[3,5]);
+  for(const m of[-1,1]){const bad=m<0?[0,4]:[-4,0];P([[X(bad[0]),by],...curve(m+z,...bad),[X(bad[1]),by]],0,0,0,.16);P(curve(m+z,-4,4),1.2,m<0?.95:.55)}
+  L(10,by,590,by,.7,.5);L(300,120,300,by+20,1,.9);T(['fixed boundary','固定边界'],300,by+36,'center',.7,14);
+  const hx=X(z),hy=by-B(z,z+1)*g;L(hx,hy,hx,by,.6,.3);H(hx,hy,t);T(['the world now','现在的世界'],hx+(s>1.6?-20:20),hy-18,s>1.6?'right':'left',.9,15);
+  N((acc*100).toFixed(0)+'%',300,62,'center',1,64);T(['correct','正确'],300,102,'center',.6,14);T(['dashed: training data　shaded: mistakes','虚线：训练数据　阴影：错误'],300,520,'center',.55,14)},
+  hs:()=>[{x:X(s),y:by-B(s,s+1),id:0}],drag(_,x){s=clamp((x-300)/72,-2.6,2.6)}}},
+// May: gradient descent on a bumpy one-dimensional loss
+descent(){
+ const ph=R()*TAU,f=x=>.1*x*x+.75*Math.sin(1.9*x+ph)+.25*Math.sin(3.3*x),df=x=>(f(x+.001)-f(x-.001))/.002,X=x=>300+x*64,Y=x=>330-f(x)*72;
+ let x=(R()<.5?-1:1)*(3.2+R()*.7),lift=0,tr=[],wait=.8,ends=[],held=false;
+ return{draw(t,g,dt){if(dt&&!held){if(lift<0){lift=Math.min(0,lift+dt*260)}else if((wait-=dt)<0){wait=.11;const d=df(x);if(Math.abs(d)>.012){tr.push(x);if(tr.length>70)tr.shift();x=clamp(x-.055*d*1.6,-4.3,4.3)}else if(!ends.some(e=>Math.abs(e-x)<.15))ends.push(x)}}
+  const o=[];for(let v=-4.4;v<=-4.4+8.8*g;v+=.04)o.push([X(v),Y(v)]);P(o,1.1,.8);
+  ends.forEach(e=>{L(X(e),Y(e)+10,X(e),Y(e)+50,.7,.5);T(['a valley','谷底'],X(e),Y(e)+64,'center',.6,14)});
+  tr.forEach((v,i)=>C(X(v),Y(v),3,.08+.4*i/tr.length));const d=df(x),q=70/Math.hypot(1,d*72/64),px=X(x),py=Y(x)+lift;
+  L(px-q,py+d*72/64*q*1,px+q,py-d*72/64*q,.8,.45);H(px,py-6,t);N(Math.abs(d).toFixed(2),300,500,'center',1,46);T(['slope underfoot','脚下的坡度'],300,534,'center',.6,14);T(['loss','损失'],26,40,'left',.6,14)},
+  hs:()=>[{x:X(x),y:Y(x)+lift-6,id:0}],drag(_,a,b){held=true;x=clamp((a-300)/64,-4.3,4.3);lift=Math.min(0,clamp(b,20,540)+6-Y(x));tr=[]},drop(){held=false;wait=.1}}},
+// June: linear programme; the optimum is always a corner
+optimum(){
+ const v=Array.from({length:7},(_,i)=>{const q=i*TAU/7+(R()-.5)*.35;return[300+135*Math.cos(q)*1.1,275+135*Math.sin(q)]});let th=R()*TAU,sh=0,bi0=-1;
+ return{draw(t,g,dt){const d=[Math.cos(th),Math.sin(th)],s=v.map(p=>p[0]*d[0]+p[1]*d[1]),b=s.indexOf(Math.max(...s));if(b!==bi0){bi0=b;sh=1}sh=Math.max(0,sh-dt*1.2);
+  C(300,275,225,.1,2);P(v.map(p=>[mix(300,p[0],g),mix(275,p[1],g)]),1,.85,true,.04);
+  c.save();c.beginPath();v.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.clip();for(let k=-12;k<12;k++){const o=s[b]-((k+12)*24-(t*9)%24),x=300+d[0]*(o-(300*d[0]+275*d[1])),y=275+d[1]*(o-(300*d[0]+275*d[1]));L(x-d[1]*300,y+d[0]*300,x+d[1]*300,y-d[0]*300,.6,.28*g)}c.restore();
+  const p=v[b];L(p[0]-d[1]*130,p[1]+d[0]*130,p[0]+d[1]*130,p[1]-d[0]*130,1,.9);C(p[0],p[1],7,1);if(sh)C(p[0],p[1],7+(1-sh)*60,sh*.6,2);
+  const hx=300+225*d[0],hy=275+225*d[1];L(300,275,hx,hy,.7,.4,[2,5]);H(hx,hy,t);T(['what you value','你看重的方向'],clamp(hx,80,520),hy+(d[1]>0?26:-26),'center',.9);T(['best','最优'],p[0]-d[0]*26,p[1]-d[1]*26,'center',1)},
+  hs:()=>[{x:300+225*Math.cos(th),y:275+225*Math.sin(th),id:0}],drag(_,x,y){th=Math.atan2(y-275,x-300)}}},
+// July: a keep/edit threshold and its two kinds of error
+gate(){
+ const gs=()=>{let s=0;for(let i=0;i<6;i++)s+=R();return(s-3)/1.1};const pts=Array.from({length:90},(_,i)=>{const need=i%2;return{need,x:clamp((need?.64:.36)+gs()*.19,.02,.98),y:R(),d:0}});let q=.22+R()*.08;const X=v=>30+v*540;
+ return{draw(t,g,dt){let over=0,miss=0;const gx=X(q);
+  pts.forEach((p,i)=>{const ed=p.x>q;if(ed&&!p.need)over++;if(!ed&&p.need)miss++;p.d+=((ed?1:0)-p.d)*(dt?Math.min(1,dt*6):0);const bad=ed!==!!p.need,y=90+p.y*130+p.d*175,pt=ed?'edit':'keep';
+   C(X(p.x),mix(280,y,g)+Math.sin(t+i)*1.5,bad?6.5:4.5,A(pt,bad?1:.45),p.need?0:1);if(bad)C(X(p.x),mix(280,y,g)+Math.sin(t+i)*1.5,11,A(pt,.35),2)});
+  L(gx,50,gx,430,1.1,1);H(gx,240,t);T('KEEP',gx-14,54,'right',A('keep',1),16);T('EDIT',gx+14,426,'left',A('edit',1),16);
+  N(miss,150,478,'center',A('keep',1),50);T(['bias left in','残留偏见'],150,514,'center',A('keep',.7),14);N(over,450,478,'center',A('edit',1),50);T(['neutral text damaged','中性文本被误改'],450,514,'center',A('edit',.7),14);T(['○ neutral　● biased','○ 中性　● 有偏见'],300,546,'center',.6,14)},
+  hs:()=>[{x:X(q),y:240,id:0}],drag(_,x){q=clamp((x-30)/540,.06,.94)},part:x=>x<X(q)?'keep':'edit'}},
+// August: eleven streams, gate, rewriter, verifier loop
+flow(){
+ let p=.35+R()*.2;const B=(a,b,c1,d,u)=>{const v=1-u;return[v*v*v*a[0]+3*v*v*u*b[0]+3*v*u*u*c1[0]+u*u*u*d[0],v*v*v*a[1]+3*v*v*u*b[1]+3*v*u*u*c1[1]+u*u*u*d[1]]};
+ const G=()=>[170,120+300*p],rw=[345,420],ve=[470,420],out=[570,230];
+ const path={i:(s,u)=>{const e=[170,135+s*27];return B([10,135+s*27+ (s-5)*12],[80,135+s*27+(s-5)*12],[110,e[1]],e,u)},k:(s,u)=>{const y=135+s*27;return B([170,y],[300,y-60],[420,150],out,u)},e:(s,u)=>{const y=135+s*27;return B([170,y],[240,y],[270,420],rw,u)},v:(s,u)=>[mix(rw[0],ve[0],u),420],o:(s,u)=>B(ve,[530,420],[570,340],out,u),b:(s,u)=>B(ve,[470,515],[345,515],rw,u)};
+ const S=Array.from({length:120},(_,i)=>({s:i%11,k:'i',u:-R()*2.4}));let kept=0,ed=0;
+ const key=k=>({i:'in',k:'gate'})[k]||'rw';
+ const line=(k,s,a)=>{const o=[];for(let u=0;u<=1.001;u+=.05)o.push(path[k](s,u));P(o,.6,a)};
+ return{draw(t,g,dt){const top=s=>135+s*27<120+300*p;for(let s=0;s<11;s++){line('i',s,A('in',.35*g));line(top(s)?'k':'e',s,A(top(s)?'gate':'rw',.3*g))}line('v',0,A('rw',.6));line('o',0,A('rw',.6));line('b',0,A('rw',.35));
+  for(const q of S){q.u+=dt*({i:.55,k:.4,e:.6,v:.9,o:.6,b:.6})[q.k];if(q.u>=1){q.u=0;if(q.k==='i')q.k=top(q.s)?'k':'e';else if(q.k==='e'||q.k==='b')q.k='v';else if(q.k==='v')q.k=R()<.25?'b':'o';else{q.k='i';q.s=R()*11|0;q.u=-R()*.6}}if(q.u>0){const z=path[q.k](q.s,q.u);C(z[0],z[1],q.k==='k'?2.6:3,A(key(q.k),q.k==='k'?.45:.95)*g)}}
+  const[gx,gy]=G();L(gx,105,gx,435,1,.9);H(gx,gy,t);T(['protected','保护'],gx+14,Math.min(gy-16,104),'left',A('gate',.9),15);T(['gate','闸门'],gx,86,'center',A('gate',1),16);
+  C(...rw,8,A('rw',1),1);C(...ve,8,A('rw',1),1);C(...out,5,1);T(['rewriter','改写器'],rw[0]-4,393,'center',A('rw',1));T(['verifier','验证器'],ve[0]+4,393,'center',A('rw',1));T(['again','再来'],408,505,'center',A('rw',.6),14);T(['out','输出'],568,206,'center',.9);T(['sentences in','句子输入'],12,36,'left',A('in',.75));
+  const n=Array.from({length:11},(_,s)=>top(s)).filter(Boolean).length;N(`${n} / 11`,470,80,'center',1,44);T(['streams left untouched','股原样保留'],470,112,'center',.6,14)},
+  hs:()=>[{x:170,y:G()[1],id:0}],drag(_,x,y){p=clamp((y-120)/300,0,1)}}},
+// September: a six-part feedback loop around 717 dots
+loop(){
+ const nm=[['biology','生理'],['cognition','认知'],['culture','文化'],['language','语言'],['corpora','语料'],['AI models','AI 模型']],r0=R()*TAU/6,x=[0,0,0,0,0,0];x[R()*6|0]=.9;let held=-1;
+ const val=q=>{q=((q-r0)/TAU*6%6+6)%6;const i=q|0,f=q-i,s=f*f*(3-2*f);return mix(x[i],x[(i+1)%6],s)},rad=q=>150+val(q)*52;
+ return{draw(t,g,dt){if(dt){const o=x.slice();for(let i=0;i<6;i++)if(i!==held)x[i]+=dt*1.5*(.86*o[(i+5)%6]-o[i])}
+  for(let i=0;i<717;i++){const q=i*2.399963+t*.02,r=Math.sqrt((i+.5)/717)*.86;C(300+Math.cos(q)*r*rad(q)*g,280+Math.sin(q)*r*rad(q)*g,1.5+Math.abs(val(q))*r*2.2,A('dots',.22+Math.min(.6,Math.abs(val(q))*.8)))}
+  const o=[];for(let a=0;a<=TAU*g+.001;a+=.03)o.push([300+Math.cos(a+r0)*rad(a+r0),280+Math.sin(a+r0)*rad(a+r0)]);P(o,1.1,A('ring',.85));
+  for(let i=0;i<6;i++){const m=r0+(i+.55)*TAU/6,r=rad(m),px=300+Math.cos(m)*r,py=280+Math.sin(m)*r;const ux=-Math.sin(m),uy=Math.cos(m);P([[px-ux*6+uy*4,py-uy*6-ux*4],[px,py],[px-ux*6-uy*4,py-uy*6+ux*4]],1,A('ring',.8))}
+  nm.forEach((s,i)=>{const q=r0+i*TAU/6,r=rad(q),hx=300+Math.cos(q)*r,hy=280+Math.sin(q)*r;H(hx,hy,t+i,A('ring',1));const cq=Math.cos(q);T(s,300+cq*(r+22),280+Math.sin(q)*(r+30),cq>.3?'left':cq<-.3?'right':'center',A('ring',.95))})},
+  hs:()=>nm.map((_,i)=>{const q=r0+i*TAU/6,r=rad(q);return{x:300+Math.cos(q)*r,y:280+Math.sin(q)*r,id:i,p:'ring'}}),
+  drag(i,a,b){held=i;const q=r0+i*TAU/6;x[i]=clamp(((a-300)*Math.cos(q)+(b-280)*Math.sin(q)-150)/52,-1.2,1.25)},drop(){held=-1},part:(a,b)=>Math.hypot(a-300,b-280)<130?'dots':null}},
+// October: anchoring, before and after thinking for yourself
+anchor(){
+ const own=230+R()*60;let ai=480+R()*40;const s=[own,own];
+ const row=(y,i,w,lab,p,t,g,dt)=>{const to=own+(ai-own)*w;s[i]+=(to-s[i])*(dt?Math.min(1,dt*4):0);const fx=s[i],sag=34+Math.abs(ai-own)*.1+Math.sin(t*1.3+i)*3;
+  L(300-280*g,y,300+280*g,y,.7,A(p,.45));c.beginPath();c.moveTo(own,y);c.quadraticCurveTo(mix(own,fx,.5),y+sag,fx,y+sag);c.quadraticCurveTo(mix(fx,ai,.5),y+sag,ai,y);c.lineWidth=.9/K;c.strokeStyle=ink(A(p,.6));c.stroke();
+  C(own,y,5,A(p,1),1);C(fx,y+sag,9,A(p,1));L(own,y-10,own,y-22,.7,A(p,.4));P([[own,y-16],[fx,y-16]],2.4,A(p,.9));L(fx,y+sag-9,fx,y-16,.5,A(p,.3));
+  T(lab,20,y-62,'left',A(p,1),16);T(['your answer','你的答案'],fx,y+sag+24,'center',A(p,.75),14)};
+ return{draw(t,g,dt){L(ai,60,ai,440,.7,.35,[2,5]);row(190,0,.6,['Look at the AI first','先看 AI'],'first',t,g,dt);row(375,1,.2,['Think first, then compare','先思考，再比较'],'think',t,g,dt);
+  H(ai,48,t);T(['AI says','AI 的答案'],clamp(ai,70,530),22,'center',.95);T(['○ what you would have said alone','独自判断'],300,500,'center',.6,14);T(['thick line: how far you were pulled','粗线：被拉动的距离'],300,530,'center',.6,14)},
+  hs:()=>[{x:ai,y:48,id:0}],drag(_,x){ai=clamp(x,30,570)}}},
+// November: one start, eight tasks
+meta(){
+ const nm=['Generalization','Transfer Learning','Meta-Learning','Fast Adaptation','Reasoning & Decisions','Embodied AI','Robot Learning','Vision-Language-Action'],tk=nm.map((s,i)=>{const q=-Math.PI/2+i*TAU/8,r=158+R()*22;return{s,x:300+Math.cos(q)*r*1.1,y:262+Math.sin(q)*r}});let s={x:210+R()*40,y:200+R()*40};
+ return{draw(t,g){let m=0;tk.forEach((k,i)=>{const p='t'+i,d=Math.hypot(k.x-s.x,k.y-s.y);m+=d;L(s.x,s.y,mix(s.x,k.x,g),mix(s.y,k.y,g),.6,A(p,.3));
+   for(let n=1;n<9;n++){const f=1-.6**n;C(mix(s.x,k.x,f*g),mix(s.y,k.y,f*g),2.2,A(p,.55))}const u=(t*.28+i*.13)%1,f=1-.6**(u*9);C(mix(s.x,k.x,f*g),mix(s.y,k.y,f*g),3.6,A(p,1-u*.5));C(k.x,k.y,6,A(p,1),1);
+   const dx=k.x-300;T(k.s,clamp(k.x,92,508),k.y+(k.y>262?24:-22),'center',A(p,.95))});
+  H(s.x,s.y,t);T(['start','起点'],s.x,s.y+26,'center',1);N((m/8*.6**3/10).toFixed(1),300,508,'center',1,46);T(['average distance left after three steps','三步之后平均剩余距离'],300,542,'center',.6,14)},
+  hs:()=>[{x:s.x,y:s.y,id:0}],drag(_,x,y){s={x:clamp(x,90,510),y:clamp(y,70,470)}},part(x,y){const i=tk.findIndex(k=>Math.hypot(k.x-x,k.y-y)<34);return i<0?null:'t'+i}}},
+// December: a fisheye over 118 dots
+lens(){
+ const pt=[];const cs=Array.from({length:7},(_,i)=>{const q=i*TAU/7+R();return[300+Math.cos(q)*150,270+Math.sin(q)*140]});let tries=0;while(pt.length<118){const k=cs[pt.length%7],q=R()*TAU,r=Math.sqrt(R())*(95+tries/60),x=k[0]+Math.cos(q)*r,y=k[1]+Math.sin(q)*r;tries++;if(x>20&&x<580&&y>20&&y<500&&!pt.some(p=>Math.hypot(p[0]-x,p[1]-y)<15))pt.push([x,y,pt.length%7])}
+ const ed=[];pt.forEach((p,i)=>pt.map((o,j)=>[Math.hypot(o[0]-p[0],o[1]-p[1]),j]).sort((a,b)=>a[0]-b[0]).slice(1,3).forEach(e=>ed.push([i,e[1]])));let l={x:240+R()*120,y:220+R()*100};const RR=135;
+ const w=p=>{const dx=p[0]-l.x,dy=p[1]-l.y,d=Math.hypot(dx,dy);if(d>RR||d<.1)return[p[0],p[1],0];const n=d/RR,f=(3.2*n/(2.2*n+1))/n;return[l.x+dx*f,l.y+dy*f,1-n]};
+ return{draw(t,g){const q=pt.map((p,i)=>{const o=w(p);return[mix(300,o[0]+Math.sin(t*.6+i)*1.4,g),mix(270,o[1]+Math.cos(t*.5+i)*1.4,g),o[2]]});let n=0;
+  ed.forEach(([i,j])=>{const z=Math.max(q[i][2],q[j][2]);L(q[i][0],q[i][1],q[j][0],q[j][1],.6+z*.6,.16+z*.6)});q.forEach((p,i)=>{if(p[2])n++;C(p[0],p[1],2.6+p[2]*7,.35+p[2]*.65+(pt[i][2]%3)*.1)});C(l.x,l.y,RR,.4*g,2);H(l.x+RR*.707,l.y+RR*.707,t);
+  N(`${n} / 118`,300,532,'center',1,42)},
+  hs:()=>[{x:l.x+RR*.707,y:l.y+RR*.707,id:1},{x:l.x,y:l.y,id:0}],drag(i,x,y){const o=i?RR*.707:0;l={x:clamp(x-o,40,560),y:clamp(y-o,40,470)}}}},
+// December: same goal, different bodies (two-link inverse kinematics)
+arms(){
+ let q={x:270+R()*70,y:190+R()*60};const ik=(bx,by,a,b,x,y,sg)=>{const dx=x-bx,dy=y-by,d=clamp(Math.hypot(dx,dy),Math.abs(a-b)+1,a+b-1),k=Math.acos(clamp((d*d+a*a-b*b)/2/a/d,-1,1)),t=Math.atan2(dy,dx)+sg*k,e=[bx+a*Math.cos(t),by+a*Math.sin(t)],h0=Math.atan2(by+Math.sin(Math.atan2(dy,dx))*d-e[1],bx+Math.cos(Math.atan2(dy,dx))*d-e[0]);return{t,f:h0,e,h:[e[0]+b*Math.cos(h0),e[1]+b*Math.sin(h0)]}};
+ const arm=(b,o,w,a,d)=>{P([b,o.e,o.h],w,a,0,0,d);C(...b,6,a,1);C(...o.e,5,a,1)};
+ return{draw(t,g){const x=q.x+Math.sin(t*.7)*3,y=q.y+Math.cos(t*.9)*3,hb=[130,440],rb=[470,440],h=ik(...hb,215,200,x,y,-1),r=ik(...rb,120,215,x,y,1);
+  const ce=[rb[0]-120*Math.cos(h.t),rb[1]+120*Math.sin(h.t)],cp={e:ce,h:[ce[0]-215*Math.cos(h.f),ce[1]+215*Math.sin(h.f)]};
+  L(40,440,560,440,.6,.3);const ey=[70,250];L(...ey,mix(ey[0],x,g),mix(ey[1],y,g),.8,A('gaze',.7),[2,5]);C(...ey,9,A('gaze',.9),1);C(ey[0]+4,ey[1],3.5,A('gaze',1));T(['gaze','注视'],ey[0],ey[1]-24,'center',A('gaze',.8),14);
+  c.globalAlpha=g;c.save();c.beginPath();c.rect(0,0,600,545);c.clip();arm(rb,cp,1,A('robot',.4),[4,5]);c.restore();arm(hb,h,2.2,A('human',.9));arm(rb,r,1.2,A('robot',.9));c.globalAlpha=1;
+  const near=Math.hypot(r.h[0]-x,r.h[1]-y)<8;T(['human','人'],130,468,'center',A('human',.95));T(['robot','机器人'],470,468,'center',A('robot',.95));H(x,y,t);T(['goal','目标'],x,y-26,'center',1);
+  const miss=Math.hypot(cp.h[0]-x,cp.h[1]-y);N(Math.round(miss),300,500,'center',A('robot',1),42);T(near?['how far copied angles miss','照抄角度的偏差']:['out of reach for this robot','超出机器人的可达范围'],300,532,'center',A('robot',.6),14)},
+  hs:()=>[{x:q.x,y:q.y,id:0}],drag(_,x,y){q={x:clamp(x,140,440),y:clamp(y,170,420)}}}},
+// December: straight-line flow from noise to form
+match(){
+ const o=document.createElement('canvas');o.width=300;o.height=120;const z=o.getContext('2d');z.font='bold 130px Arial,Helvetica,sans-serif';z.textAlign='center';z.textBaseline='middle';z.fillText('2027',150,64,290);const im=z.getImageData(0,0,300,120).data,tg=[];for(let y=0;y<120;y+=2)for(let x=0;x<300;x+=2)if(im[(y*300+x)*4+3]>128)tg.push([40+x*1.73,150+y*1.9]);
+ const ga=()=>Math.sqrt(-2*Math.log(R()+1e-6))*Math.cos(TAU*R()),pt=Array.from({length:850},()=>{const k=tg[R()*tg.length|0];return[clamp(300+ga()*105,15,585),clamp(245+ga()*85,15,440),k[0]+R()*2,k[1]+R()*2]});let s=0,auto=true;
+ return{draw(t,g,dt){if(auto&&t>.5)s=Math.min(1,s+dt*.22);const e=clamp(s,0,1),b=Math.max(0,e-.07);pt.forEach((p,i)=>{const x=mix(p[0],p[2],e),y=mix(p[1],p[3],e);if(e>0&&e<1)L(mix(p[0],p[2],b),mix(p[1],p[3],b),x,y,.5,.35);C(x+Math.sin(t*1.2+i)*.7,y+Math.cos(t+i*2)*.7,1.9,.75*g)});
+  L(70,490,530,490,.7,.5);const hx=70+460*e;L(70,490,hx,490,1.8,.9);H(hx,490,t);T(['noise','噪声'],70,520,'center',.7,14);T(['form','形状'],530,520,'center',.7,14);T(`t = ${e.toFixed(2)}`,300,524,'center',.9)},
+  hs:()=>[{x:70+460*s,y:490,id:0}],drag(_,x){auto=false;s=clamp((x-70)/460,0,1)}}},
+// December: letters shaded by a light
+ascii(){
+ const ramp=' .:-=+ox*0#@';let l={x:170+R()*60,y:90+R()*40};const sp=R()*9;
+ return{draw(t,g){const cw=10.5,ch=14,r=205;c.font='14px ui-monospace,Menlo,Consolas,monospace';c.textAlign='center';c.textBaseline='middle';let lx=(l.x-300)/r,ly=(l.y-275)/r,lz=.75,n=Math.hypot(lx,ly,lz);lx/=n;ly/=n;lz/=n;
+  for(let y=275-r;y<=275+r;y+=ch)for(let x=300-r;x<=300+r;x+=cw){const u=(x-300)/r,v=(y-275)/r,q=u*u+v*v;if(q>=1)continue;const w=Math.sqrt(1-q),a=Math.atan2(u,w)+t*.18+sp,b=Math.asin(v),bump=.16*Math.sin(a*4)*Math.cos(b*5)+.1*Math.sin(a*7+b*6),dk=1-clamp(u*lx+v*ly+w*lz+bump,0,1),i=Math.round(dk**.8*(ramp.length-1)*g);const s=ramp[i];if(s!==' '){c.fillStyle=ink(.35+dk*.6);c.fillText(s,x,y)}}
+  for(let k=0;k<12;k++){const q=k*TAU/12+t*.2;L(l.x+Math.cos(q)*17,l.y+Math.sin(q)*17,l.x+Math.cos(q)*(24+3*Math.sin(t*2+k)),l.y+Math.sin(q)*(24+3*Math.sin(t*2+k)),.8,.6)}C(l.x,l.y,13,0,1);H(l.x,l.y,t);T(['light','光'],clamp(l.x,40,560),l.y+(l.y<60?40:-38),'center',.9)},
+  hs:()=>[{x:l.x,y:l.y,id:0}],drag(_,x,y){l={x:clamp(x,30,570),y:clamp(y,30,530)}}}}
+};
+
+/* overview: a dandelion. One seed per entry, January to December clockwise; a fuller month takes a wider arc */
+const keys=Object.keys(TH),ent=[];let mi=-1;
+M.forEach(m=>{if(!m.sub)mi++;$$(`#${m.id} .tx li`).forEach(li=>{if(!li.closest('.names')||m.sub)ent.push({li,m:mi,k:li.dataset.th,id:m.id})})});
+const tone={g:1,r:.85,k:.72,d:.6,h:.5,a:.42,p:.35,l:.28};
+const GAP=1.6,span=ent.length+12*GAP,arcs=MM.map((_,m)=>{const i=ent.findIndex(e=>e.m===m),n=ent.filter(e=>e.m===m).length,o=i+m*GAP;return{n,a:-Math.PI/2+(o+GAP/2)/span*TAU,b:-Math.PI/2+(o+n+GAP/2)/span*TAU}});
+const SHORT=`Second semester of the MSc begins|硕士第二学期开始
+Knowledge graphs, RDF, SPARQL|知识图谱与语义网
+Course framework, bilingual notes|课程框架与双语笔记
+Neurosymbolic AI, logic|神经符号与逻辑推理
+Following NLP, EDI, bias, fairness|关注偏见与公平
+Reading the ACL 2025 list|筛读 ACL 2025
+Capstone requirements|了解毕业研究
+Renting, deposit, life abroad|租房与异国生活
+Transformer, encoder, decoder|Transformer 架构
+Fine-tuning vs in-context learning|微调与上下文学习
+Multi-agent, game theory, Nash|多智能体与博弈论
+Operations research revisited|回顾运筹学
+XAI report on vision models|视觉可解释性报告
+Sparse autoencoders, causality|稀疏自编码与因果
+From attribution to semantics|归因级到语义级解释
+Moved into a new home|搬入新住所
+Capstone PDD submitted|提交 PDD
+Chinese gender-inclusive NLG begins|启动中文性别包容生成
+693 terms, stratified sample of 50|693 条术语抽样 50
+Translation versions compared|比较翻译版本
+Structural vs strategic neutrality|结构中性与策略中性化
+Logic Tensor Networks|逻辑张量网络
+PyTorch neural-logic graph|神经逻辑图谱代码
+Multi-hop reasoning verified|验证多跳推理
+From predicate to rule-to-loss|谓词到规则损失体系
+Interim course presentation|阶段性课程汇报
+Core AI courses continue|推进核心课程
+Padhraic Smyth's research|了解 Smyth 教授研究
+Human–AI decision-making|人机协同决策
+Questions on distribution shift|准备分布偏移提问
+Cognitive science meets AI|认知科学与 AI
+Comparing US universities|比较美国大学
+Emotions, trust, boundaries|情感、信任与边界
+Second-semester exams done|完成期末考试
+DL, NLP, RL, Agents, KG|五门课程
+Gradient descent revisited|回顾梯度下降
+GeoGebra cheat sheet|GeoGebra 速查表
+RAG and second-pass debugging|RAG 等代码调试
+Talks with RL researchers|与强化学习研究者交流
+Failure analysis|失败分析
+AI research method mapped|梳理科研方法
+From course view to research view|转向科研视角
+Optimisation 86, Deep Learning 86|两门核心课 86 分
+Existing gender-inclusive methods|研究已有方法
+Limits of RAG, CoT, verifiers|分析各机制局限
+Capstone literature review|文献综述
+English methods don't transfer|英文方法不可直译
+A Chinese-specific entry point|寻找中文切入点
+Rinn AI, Galway PhD options|了解 Rinn AI 与读博
+Assessing my PhD strength|评估申请竞争力
+Planning graduation and career|规划毕业与职业
+Latest literature searched|检索最新文献
+Over-neutralisation, lost meaning|过度中性化与信息损失
+“Judge first, then rewrite”|先判断，再改写
+Why models skip the judging|模型为何不判断
+Intervention necessity|干预必要性
+KEEP / EDIT decision|KEEP / EDIT 决策
+What knowledge graphs add|评估图谱的价值
+ARR reviews, Scenario Collapse|处理 ARR 评审
+Agents & RL grade review|课程成绩复核
+PhD preparation in earnest|实质准备博士申请
+Moved house|搬家
+PAIFAR main, baseline, ablation|PAIFAR 主实验与消融
+11 LLMs, overcorrection tested|11 个模型全量评估
+Protection-aware gate|保护感知闸门
+Adaptive rewriter, verifier|改写器与验证器
+Results and failure cases|汇总与失败分析
+Code and GitHub organised|整理代码仓库
+Capstone Research Journey|整理研究历程
+SPELLL paper version|SPELLL 论文版本
+STATEFLOW revisions|STATEFLOW 修订
+31 Aug: capstone viva|8 月 31 日答辩
+Application, referee setbacks|申请与推荐信受挫
+PAIFAR framework refined|完善 PAIFAR 框架
+Two-layer overcorrection taxonomy|两层过度纠偏分类
+717 golden negatives sorted|717 条负例分类
+Local repair vs reconstruction|局部修复与命题重构
+Criteria per rewriting type|分类型评估标准
+Discourse scope, evidence|语义、作用域与证据
+PAIFAR + ontology reasoning|结合本体推理
+Biology–culture–AI feedback|生理文化与 AI 反馈
+Spoken English practice|英语口语练习
+Back to China|回到中国
+Photography, artistic taste|摄影审美探索
+3 Oct: SPELLL camera-ready|10 月 3 日终稿节点
+Thinking, Fast and Slow|《思考，快与慢》
+Anchoring, trust calibration|锚定与信任校准
+AI overreliance|AI 过度依赖
+ARMADA, multi-agent debate|多智能体辩论
+Think first, then compare|先思考，再比较
+Optimization directions mapped|梳理优化方向
+Reminder Wall|提醒墙
+Food & Nutrition site, food log|营养网页与饮食记录
+Exploring AI PhD directions|探索博士方向
+Robotics AI landscape|机器人 AI 全景
+Eight research interests|八个研究兴趣
+PhD openings in Europe|检索欧洲博士机会
+CV, SOP, materials|完善申请材料
+Contacting supervisors, referees|联系导师与推荐人
+27 Nov: ETH Zurich submitted|11 月 27 日提交 ETH
+EPFL and others prepared|准备 EPFL 等申请
+Recommendation letter difficulties|推荐信困难与反思
+Speaking and listening plan|口语听力计划
+30 Nov: Springer proofs|11 月 30 日论文校样
+Autumn photography|秋季摄影
+76.78, First Class Honours|一等荣誉学位
+PAIFAR proofs checked|PAIFAR 校样完成
+SPELLL oral presentation|准备口头报告
+Bias, overcorrection, society|偏见与社会影响
+Beyond Research: Views on Bias|整理偏见随想
+Map of ~118 bias papers|约 118 篇论文地图
+Applications, job search go on|继续申请与岗位检索
+*10
+*8
+Robotics paper map, visual notes|机器人论文地图与可视化
+JEPA vs Cosmos|两者的本质区别
+Autoregression and diffusion|自回归与扩散
+Flow matching in Python|流匹配与实现
+Forward and inverse dynamics|正向与逆向动力学
+Metric, contrastive learning|度量与对比学习
+Scaling laws|缩放定律
+6-DoF, 22-DoF, SLAM|自由度与动作空间
+xskong 0o0: photo, paper-cut, video|摄影 剪纸 视频
+Merry Muse: algorithms, AI|算法与可视化
+X Lexicon: words, synced|查词与同步
+Musings: notes, recall|随想与回顾
+X Spoken: speaking practice|口语训练
+Knowledge Maps|论文与概念地图`.split('\n').flatMap(l=>l[0]==='*'?Array(+l.slice(1)).fill(null):[l.split('|')]);
+ent.forEach((e,i)=>{e.s=SHORT[i]||[e.li.textContent,'']});
+const lab=(e,i)=>`<a class="e" href="#${e.id}" data-i="${i}">${bi(...e.s)}</a>`,sec=(id,f=()=>1)=>ent.map((e,i)=>e.id===id&&f(e)?lab(e,i):'').join('');
+const nm=e=>!!e.li.closest('.names');
+$('#all').insertAdjacentHTML('beforeend',MM.map(m=>{let b;
+ if(m.id==='nov'){const L=ent.map((e,i)=>[e,i]).filter(x=>x[0].id==='nov').map(x=>lab(...x));b=`<div class="gs"><div>${L.slice(0,2).join('')}<div class="in">${m.g[0].names.map(x=>x[0]).join(', ')}</div></div><div>${L.slice(2).join('')}</div></div>`}
+ else if(m.id==='dec'){const em=ent.map((e,i)=>[e,i]).filter(x=>x[0].id==='dec-embodied').map(x=>lab(...x)),h=(a,c,x,f)=>`<div><h3>${bi(a,c)}</h3><div${f?' class="fl"':''}>${x}</div></div>`;
+  b=`<div class="gs">${h('Academic results','学术成果',sec('dec'))}${h('Embodied AI, read','具身智能：阅读',em.slice(0,10).join(''),1)}${h('Embodied AI, explored','具身智能：探索',em.slice(10,18).join('')+'<br>'+em[18],1)}${h('AI, deeper','AI 知识深化',sec('dec-ai'))}${h('Sites and tools','网站与工具',sec('dec-making'))}</div>`}
+ else b=sec(m.id);
+ return`<div class="mo" id="o-${m.id}" style="grid-area:${m.id}"><h2><a href="#${m.id}">${bi(m.en,m.cn)}</a></h2>${b}</div>`}).join(''));
+const labs=[];$$('#all a.e').forEach(a=>labs[a.dataset.i]=a);
+const mark=h=>{$('#all').classList.toggle('hov',!!h);labs.forEach((a,i)=>{const e=ent[i],v=h&&h.slice(1),on=h&&(h[0]==='s'?i==v:h[0]==='T'?e.k===v:e.m==v);a.classList.toggle('on',!!on);a.classList.toggle('same',!!(h&&h[0]==='s'&&e.k===ent[v].k))})};
+const fit=()=>{const y=$('#year');if(innerWidth<=600){y.style.removeProperty('--f');return}for(let f=17;f>=10;f-=.25){y.style.setProperty('--f',f+'px');if(y.offsetHeight<=innerHeight+1)break}};
+let picked=null;
+const head=fig=>{
+ const S=ent.map((e,i)=>({...e,i,q:-Math.PI/2+(i+.5+e.m*GAP+GAP/2)/span*TAU,r:.4+.6*Math.sqrt((i*.618034+.06*R())%1),x:0,y:0,u:0,v:0,gr:0,w:-i/ent.length*2.1,ph:R()*9,f:null,hl:1}));
+ let held=null,gustAt=5+R()*4,mp=null;
+ const side=()=>fig.W>fig.H*1.35;
+ const geo=()=>{const W=fig.W,H=fig.H,lg=(zh?34:23)*4+12;if(side()){const R=(H-62)/2.38;return{x:R*1.19+36,y:H/2,R}}const R=Math.max(40,Math.min((W/2-34)/1.19,(H-66-lg)/2.38));return{x:W/2,y:R*1.19+30+Math.max(0,(H-66-lg-R*2.38)/2),R}};
+ const tip=(s,o)=>[o.x+Math.cos(s.q)*s.r*o.R+s.x,o.y+Math.sin(s.q)*s.r*o.R+s.y];
+ const fly=(s,u,v)=>{const o=geo(),[x,y]=tip(s,o);s.f={x,y,u,v,a:s.q,w:(R()-.5)*.8,t:0,l:1}};
+ const lf=()=>side()?13:clamp(fig.W/28,11,13);
+ const names=()=>{const o=geo(),p=zh?34:23;return keys.map((k,i)=>side()?{k,x:o.x*2+6,y:fig.H/2+(i-3.5)*Math.min(p,fig.H/8.3)-(zh?5:0),al:'left'}:{k,x:(i%2?Math.min(fig.W/2+14,fig.W-lf()*11.9-22):Math.max(0,fig.W/2-178)),y:o.y+o.R*1.19+50+(i>>1)*p,al:'left'})};
+ const on=(s,h)=>{if(!h)return 1;const t=h[0],v=h.slice(1);if(t==='s')return s.i==v?1:ent[v].k===s.k?.5:.13;return(t==='T'?s.k===v:s.m==v)?1:.1};
+ fig.blow=p=>{const o=geo();S.forEach(s=>{if(s.f||s.gr<.9)return;const[x,y]=tip(s,o),d=Math.hypot(x-p[0],y-p[1]);if(d<o.R*.75&&R()<.85){const f=70+R()*90;fly(s,(x-p[0])/(d+1)*f+50,(y-p[1])/(d+1)*f-30)}else{s.u+=(x-p[0])/(d+1)*90;s.v+=(y-p[1])/(d+1)*90}})};
+ fig.cv.addEventListener('pointermove',e=>{const p=fig.at(e);if(mp&&held===null){const dx=p[0]-mp[0],dy=p[1]-mp[1],o=geo();S.forEach(s=>{const[x,y]=tip(s,o),d=Math.hypot(x-p[0],y-p[1]);if(d<95){const f=(1-d/95)*2.2;s.u+=clamp(dx,-30,30)*f;s.v+=clamp(dy,-30,30)*f}})}mp=p});
+ const tuft=(x,y,a,L0,al,open,ph,t,big)=>{c.beginPath();const n=big?15:11;for(let j=0;j<n;j++){const z=(j/(n-1)-.5)*2.5*open,b=a+z+Math.sin(t*1.3+ph+j)*.03,l=L0*(1-.16*Math.abs(z));c.moveTo(x,y);c.quadraticCurveTo(x+Math.cos(a+z*.55)*l*.55,y+Math.sin(a+z*.55)*l*.55,x+Math.cos(b)*l,y+Math.sin(b)*l)}c.lineWidth=big?1:.6;c.strokeStyle=ink(al);c.stroke();C(x,y,big?2.6:1.3,al)};
+ return{draw(t,g,dt){const o=geo(),h=hov||picked,Rr=o.R,br=Math.sin(t*.5)*.012;
+  // stalk
+  const sw=Math.sin(t*.45)*8;c.beginPath();c.moveTo(o.x,o.y);c.bezierCurveTo(o.x+6,o.y+Rr*.7,o.x-Rr*.22+sw,o.y+Rr*1.1,o.x-Rr*.1,o.y+Rr*1.3);c.lineWidth=1.4;c.strokeStyle=ink(h?.18:.55);c.stroke();
+  if(still)S.forEach(s=>s.gr=1);
+  if(!still&&t>gustAt){gustAt=t+3+R()*5;const s=S[R()*S.length|0];if(!s.f&&s.gr>.9&&held===null&&!h)fly(s,30+R()*30,-20-R()*20)}
+  for(const s of S){
+   if(dt){s.w+=dt;if(s.w>0&&s.gr<1)s.gr=Math.min(1,s.gr+dt*.8);
+    if(s.f){const f=s.f;f.t+=dt;f.u+=(34+22*Math.sin(t*.7+s.ph)-f.u)*dt*.5;f.v+=(-16+20*Math.sin(t*1.1+s.ph*2)-f.v)*dt*.5;f.x+=f.u*dt;f.y+=f.v*dt;f.a+=(-Math.PI/2+.5*Math.sin(t*.8+s.ph)-f.a)*dt*.6;f.l=Math.max(.38,f.l-dt*.5);if(f.t>7){s.f=null;s.gr=0;s.w=-R()*1.5;s.x=s.y=s.u=s.v=0}}
+    else if(held!==s.i){s.u+=(-s.x*46+Math.sin(t*.9+s.ph)*16-s.u*5)*dt;s.v+=(-s.y*46+Math.cos(t*.8+s.ph)*16-s.v*5)*dt;s.x+=s.u*dt;s.y+=s.v*dt}
+    s.hl+=(on(s,h)-s.hl)*Math.min(1,dt*9)}
+   if(still)s.hl=on(s,h);
+   const big=h==='s'+s.i,al=(h?Math.max(tone[s.k],.75):tone[s.k])*s.hl,e=1-(1-s.gr)**3;
+   if(s.f){const f=s.f,l=Rr*s.r*f.l*.9,fa=al*clamp((7-f.t)/2.5,0,1)*clamp(f.y/60,0,1),bx=f.x-Math.cos(f.a)*l,by=f.y-Math.sin(f.a)*l;L(f.x,f.y,bx,by,.6,fa*.8);L(bx,by,bx+Math.cos(f.a)*7,by+Math.sin(f.a)*7,2,fa);tuft(f.x,f.y,f.a,Rr*.15,fa,1,s.ph,t);continue}
+   if(e<=0)continue;const[tx,ty]=tip(s,o),cx=Math.cos(s.q),cy=Math.sin(s.q),r0=Rr*.1,x0=o.x+cx*r0,y0=o.y+cy*r0,x=mix(x0,tx,e)*(1)+cx*Rr*br,y=mix(y0,ty,e)+cy*Rr*br,mx=o.x+cx*Rr*s.r*.55*e-s.x*.12,my=o.y+cy*Rr*s.r*.55*e-s.y*.12;
+   c.beginPath();c.moveTo(x0,y0);c.quadraticCurveTo(mx,my,x,y);c.lineWidth=big?1.3:.55;c.strokeStyle=ink(al*.6);c.stroke();L(x0,y0,x0+cx*Math.min(6,Rr*.035),y0+cy*Math.min(6,Rr*.035),Math.min(1.1,Rr*.006),al);
+   tuft(x,y,Math.atan2(y-my,x-mx),Rr*(big?.2:.09+.085*s.r)*clamp(s.gr*2-1,0,1),al,clamp(s.gr*2-1,.05,1),s.ph,t,big)}
+  for(let i=0;i<46;i++){const q=i*2.399963,r=Math.sqrt(i/46)*Rr*.085;C(o.x+Math.cos(q)*r,o.y+Math.sin(q)*r,Math.min(1.3,Rr*.006),h?.35:.85)}
+  // months around the head
+  arcs.forEach((a,m)=>{const k=still?1:clamp(t*1.1-m*.18,0,1);if(!k)return;const act=h==='M'+m||(h&&h[0]==='s'&&ent[h.slice(1)].m===m),al=h?(act?1:.3):.8,q=(a.a+a.b)/2,rr=Rr*1.19;
+   c.beginPath();c.arc(o.x,o.y,rr,a.a,mix(a.a,a.b,k));c.lineWidth=act?1.6:.7;c.strokeStyle=ink(al*.6);c.stroke();
+   c.font=(Rr<85?'400 13px':'400 17px')+' "Yanone Kaffeesatz",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle=ink(al*k);c.fillText(MM[m].en.slice(0,3),o.x+Math.cos(q)*(rr+17),o.y+Math.sin(q)*(rr+14))});
+  names().forEach(n=>{const act=h==='T'+n.k||(h&&h[0]==='s'&&ent[h.slice(1)].k===n.k),al=h?(act?1:.35):.85;tuft(n.x+9,n.y+5,-Math.PI/2,13,h&&!act?.15:tone[n.k],1,0,t);T(TH[n.k][0],n.x+21,n.y,n.al,al,lf(),false);if(zh)T(TH[n.k][1],n.x+21,n.y+14,'left',al*.7,12,false)})},
+  hs(){const o=geo();return S.filter(s=>!s.f&&s.gr>.9).map(s=>{const[x,y]=tip(s,o);return{x,y,id:s.i,p:'s'+s.i}})},
+  drag(i,x,y){const s=S[i],o=geo();if(s.f)return;held=i;s.x=x-o.x-Math.cos(s.q)*s.r*o.R;s.y=y-o.y-Math.sin(s.q)*s.r*o.R;s.u=s.v=0;if(Math.hypot(s.x,s.y)>o.R*.5){fly(s,40,-25);held=null}},drop(){held=null},
+  part(x,y){for(const n of names())if(Math.abs(y-n.y-(zh?6:0))<(zh?16:11.5)&&x>n.x-4&&x<n.x+175)return'T'+n.k;
+   const o=geo(),d=Math.hypot(x-o.x,y-o.y)/o.R;if(d>1.12&&d<1.42){let q=Math.atan2(y-o.y,x-o.x);if(q<-Math.PI/2)q+=TAU;const m=arcs.findIndex(a=>q>=a.a-.03&&q<=a.b+.03);if(m>=0)return'M'+m}return null}}};
+const hintMap=[`${ent.length} entries, each a seed, January to December clockwise. Hover to connect, click to open, click between seeds to blow. The eight threads are Claude’s grouping.`,`每条记录是一颗种子，一月到十二月顺时针。悬停对应，点击进入，点空白处吹散。八条主线由 Claude 归类。`];
+const tell=h=>{mark(h);let t=bi(...hintMap);if(h){const v=h.slice(1);if(h[0]==='s'){const e=ent[v];t=`<span class="e">${e.li.innerHTML}</span>`}
+  else if(h[0]==='M')t=`${MM[v].en}, ${arcs[v].n} entries<br><span class="e">${bi(...MM[v].line)}</span>`;
+  else t=`${ent.filter(e=>e.k===v).length} entries<br><span class="e">${bi(...TH[v])}</span>`}$('#mapcap').innerHTML=t};
+const go=i=>{const e=ent[i];$$('.tx.pick').forEach(x=>x.classList.remove('pick'));$$('li.hit').forEach(x=>x.classList.remove('hit'));const x=$(`#${e.id} .tx`);x.classList.add('pick');e.li.classList.add('hit');$('#'+e.id).scrollIntoView();setTimeout(()=>x.classList.remove('pick'),4500)};
+const coarse=matchMedia('(hover:none)').matches;
+const mapFig=new Fig($('#map'),head,$('#mapcap'),hintMap,['',''],{raw:true,over(h){if(!coarse)tell(h)},click(k,p){if(!p)return;const q=mapFig.hit(p,22),h=(q&&q.p)||mapFig.f.part(...p);
+  if(coarse&&h&&picked!==h){picked=h;tell(h);mapFig.hv=null;return}
+  picked=null;mapFig.hv=null;if(!h){tell(null);mapFig.blow(p)}else if(h[0]==='s')go(+h.slice(1));else if(h[0]==='M')$('#'+MM[h.slice(1)].id).scrollIntoView()}});
+$('#all').addEventListener('mouseover',e=>{const a=e.target.closest('a.e');const h=a?'s'+a.dataset.i:null;if(mapFig.ext!==h&&!coarse&&(a||mapFig.ext)){mapFig.ext=h;tell(h);mapFig.kick()}});
+$('#all').addEventListener('mouseleave',()=>{mapFig.ext=null;tell(null);mapFig.kick()});
+$('#all').addEventListener('click',e=>{const a=e.target.closest('a.e');if(a){e.preventDefault();go(+a.dataset.i)}});
+fit();addEventListener('resize',fit);
+
+/* month figures, and text ↔ figure links */
+const figs=M.map(m=>{const s=$('#'+m.id),f=new Fig(s.querySelector('[data-fig]'),F[m.fig],s.querySelector('.cap'),m.hint,m.law);
+ s.querySelectorAll('li[data-p]').forEach(li=>{li.onmouseenter=()=>{f.ext=li.dataset.p;f.kick()};li.onmouseleave=()=>{f.ext=null;f.kick()}});return f});
+$('#cn').onclick=()=>{zh=!zh;document.body.classList.toggle('zh',zh);$('#cn').setAttribute('aria-pressed',zh);fit();[mapFig,...figs].forEach(f=>f.paint(0))};
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('section').forEach(s=>spy.observe(s));
+if(location.hash&&/^#[a-z-]+$/.test(location.hash)&&$(location.hash))$(location.hash).scrollIntoView();
+document.fonts&&document.fonts.ready.then(()=>{fit();return[mapFig,...figs].forEach(f=>f.paint(0))});
+}
+</script>
+</body>
+</html>
