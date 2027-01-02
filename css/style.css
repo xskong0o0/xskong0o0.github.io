@@ -99,6 +99,8 @@ html[data-page=home] .content{margin:0}
 
 /* Mix is a page index, not a masonry gallery. */
 .mix-index{max-width:760px;margin:0 auto;width:100%}
+.mix-private-switch{position:fixed;left:0;bottom:0;width:48px;height:48px;z-index:10;background:transparent;opacity:0;cursor:default;touch-action:manipulation;-webkit-user-select:none;user-select:none;outline:none}
+.mix-private-switch:focus-visible{outline:none}
 .mix-filters{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .mix-filter{color:var(--muted);font:400 16px/1.6 var(--body);padding:3px 0;transition:color var(--duration)}
 .mix-filter:hover,.mix-filter[aria-pressed="true"]{color:var(--ink)}

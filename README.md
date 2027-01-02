@@ -89,3 +89,20 @@ python3 scripts/update_mix.py
 这会自动更新 `mix/pages.json` 与 `mix/pages.js`；线上 API 不可用或限流时也能使用该索引。
 因为本地 HTML 无法直接枚举磁盘目录，新增 HTML 后请运行脚本再预览。
 可从 `templates/mix-page.html` 复制一个模板到 mix/ 并替换标题和正文。
+
+### Mix 私人页面（仅隐藏入口）
+
+在需要隐藏的 HTML 页面的 `<head>` 中添加：
+
+```html
+<meta name="tag" content="private">
+```
+
+已有标签时也可以把 `private` 加到逗号分隔的标签列表。普通页面无需改动。
+
+- 进入 Mix，默认不显示 private 页面；搜索、筛选标签和页面数量也不包含它们。
+- 连续三击视窗左下角（约 48 × 48 px，1200 ms 内）切换显示，再三击隐藏。手机可直接连点。
+- 刷新或重新进入 Mix 默认隐藏。Wander 始终不展示私人页面。
+- 线上索引自动读取标签；本地预览或更新备用索引时运行 `python3 scripts/update_mix.py`。
+
+注意：GitHub Pages 是公开静态网站。此功能只是隐藏列表入口，并非身份验证、访问控制或加密。知道直接链接、检查源码或查看公开仓库仍可访问页面。请勿上传真正敏感的内容。
